@@ -36,13 +36,13 @@ tam eklenti listesini ayrıştırmadan yalnızca bu listeyi okuyabilir.
 
 Bu tablo bot tarafından otomatik güncellenir. Kısa kod/adresler kaynak repoların README dosyalarından tespit edilir.
 
-**Son tarama:** <code>2026-11-28T23:52:04Z</code>
+**Son tarama:** <code>2026-11-29T18:03:51Z</code>
 
-**Köprü:** son tarama 1 saat önce — son turda ok 1, alive 0, dead 0, unknown 0 (1/1 eklenti)
+**Köprü:** son tarama 10 saat önce — son turda ok 179, alive 0, dead 142, unknown 0 (321/321 eklenti)
 
 | Repo | Durum | Eklenti | Kısa kod / adres | Uzun repo.json |
 |---|---|---:|---|---|
-| [TurkSinema](https://github.com/Wiojelt/TurkSinema) | active | 122 | <code>!turksinema</code> | <code>https://raw.githubusercontent.com/Wiojelt/TurkSinema/builds/repo.json</code> |
+| [TurkSinema](https://github.com/Wiojelt/TurkSinema) | active | 124 | <code>!turksinema</code> | <code>https://raw.githubusercontent.com/Wiojelt/TurkSinema/builds/repo.json</code> |
 | [WioSinema](https://github.com/Wiojelt/WioSinema) | active | 43 | <code>!wiosinema</code> | <code>https://raw.githubusercontent.com/Wiojelt/WioSinema/builds/repo.json</code> |
 | [Turkish Providers Repository \| @feroxxcs3](https://github.com/feroxx/Kekik-cloudstream) | active | 37 | — | <code>https://raw.githubusercontent.com/feroxx/Kekik-cloudstream/builds/repo.json</code> |
 | [MRC - CloudStream Türkçe Eklenti Deposu](https://github.com/lepotane/MRC-builds) | active | 73 | <code>https://tinyurl.com/mrc-cs</code><br><code>!mrc-cs</code> | <code>https://raw.githubusercontent.com/lepotane/MRC-builds/builds/repo.json</code> |
