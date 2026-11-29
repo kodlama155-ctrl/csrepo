@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-11-29T18:03:51Z",
+  "generated_at": "2026-11-29T19:03:55Z",
   "candidate_plugin_count": 441,
-  "healthy_plugin_count": 354,
-  "rejected_plugin_count": 87,
+  "healthy_plugin_count": 356,
+  "rejected_plugin_count": 85,
   "fallback_used_count": 43,
-  "recheck_plugin_count": 0,
-  "provider_unverified_count": 56,
+  "recheck_plugin_count": 3,
+  "provider_unverified_count": 58,
   "rejection_attempt_counts": {
     "bad-zip-file": 8,
     "blacklisted": 42,
     "corrupted-cs3-missing-dex": 1,
     "hash-mismatch": 6,
     "http-404": 77,
-    "invalid-status": 6,
-    "provider-unverified": 413,
+    "invalid-status": 7,
+    "provider-unverified": 433,
     "status-down": 31
   },
   "checks": {
@@ -388,42 +388,17 @@
     },
     {
       "internal_name": "atv",
-      "name": "ATV",
+      "name": "Atv",
       "status": "healthy",
-      "repository": "F0Rextasy/bigbullapp-cs",
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/builds/ATV.cs3",
-      "version": 7,
-      "size": 164075,
+      "repository": "lepotane/MRC-builds",
+      "url": "https://raw.githubusercontent.com/lepotane/MRC-builds/builds/Atv.cs3",
+      "version": 8,
+      "size": 30542,
       "hash_checked": true,
-      "provider_check": "reachable",
-      "provider_reason": "www.atv.com.tr:alive",
-      "fallback_used": true,
-      "attempts": [
-        {
-          "repository": "lepotane/MRC-builds",
-          "url": "https://raw.githubusercontent.com/lepotane/MRC-builds/builds/Atv.cs3",
-          "version": 8,
-          "result": "provider-unverified",
-          "provider_check": "unverified",
-          "provider_reason": "no-urls"
-        },
-        {
-          "repository": "hrtestingx/hrcsrepofull",
-          "url": "https://raw.githubusercontent.com/hrtestingx/hrcsrepofull/builds/Atv.cs3",
-          "version": 8,
-          "result": "provider-unverified",
-          "provider_check": "unverified",
-          "provider_reason": "dynamic-domain-missing"
-        },
-        {
-          "repository": "F0Rextasy/bigbullapp-cs",
-          "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/builds/ATV.cs3",
-          "version": 7,
-          "result": "ok",
-          "provider_check": "reachable",
-          "provider_reason": "www.atv.com.tr:alive"
-        }
-      ]
+      "provider_check": "unverified",
+      "provider_reason": "no-urls",
+      "fallback_used": false,
+      "attempts": null
     },
     {
       "internal_name": "atvdizi",
@@ -581,20 +556,6 @@
           "provider_reason": "www.buzfilmizle3.com:alive"
         }
       ]
-    },
-    {
-      "internal_name": "canlidizi",
-      "name": "CanliDizi",
-      "status": "healthy",
-      "repository": "F0Rextasy/bigbullapp-cs",
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/builds/CanliDizi.cs3",
-      "version": 11,
-      "size": 171685,
-      "hash_checked": true,
-      "provider_check": "reachable",
-      "provider_reason": "canlidizi.sbs:alive",
-      "fallback_used": false,
-      "attempts": null
     },
     {
       "internal_name": "canlitv",
@@ -924,16 +885,16 @@
       "attempts": null
     },
     {
-      "internal_name": "ddizimag",
-      "name": "DDizimag",
+      "internal_name": "ddizibox",
+      "name": "DDiziBox",
       "status": "healthy",
       "repository": "F0Rextasy/bigbullapp-cs",
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/builds/DDizimag.cs3",
-      "version": 10,
-      "size": 165116,
+      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/builds/DDiziBox.cs3",
+      "version": 4,
+      "size": 165317,
       "hash_checked": true,
       "provider_check": "reachable",
-      "provider_reason": "ddizimag2.icu:alive",
+      "provider_reason": "ddizibox.click:alive",
       "fallback_used": false,
       "attempts": null
     },
@@ -947,7 +908,7 @@
       "size": 180096,
       "hash_checked": true,
       "provider_check": "reachable",
-      "provider_reason": "deokwave.com:alive",
+      "provider_reason": "deokwave.com:alive-tr",
       "fallback_used": false,
       "attempts": null
     },
@@ -976,20 +937,6 @@
       "hash_checked": false,
       "provider_check": "reachable",
       "provider_reason": "dizi89.life:alive",
-      "fallback_used": false,
-      "attempts": null
-    },
-    {
-      "internal_name": "diziabi",
-      "name": "DiziAbi",
-      "status": "healthy",
-      "repository": "F0Rextasy/bigbullapp-cs",
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/builds/DiziAbi.cs3",
-      "version": 11,
-      "size": 171770,
-      "hash_checked": true,
-      "provider_check": "reachable",
-      "provider_reason": "www.diziabi.net:alive",
       "fallback_used": false,
       "attempts": null
     },
@@ -1064,15 +1011,136 @@
       "internal_name": "dizibal",
       "name": "DiziBal",
       "status": "healthy",
-      "repository": "F0Rextasy/bigbullapp-cs",
-      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/builds/DiziBal.cs3",
-      "version": 11,
-      "size": 171963,
-      "hash_checked": true,
-      "provider_check": "reachable",
-      "provider_reason": "dizibal.org:alive",
-      "fallback_used": false,
-      "attempts": null
+      "repository": "MrKonce/ozel-cs-repom",
+      "url": "https://raw.githubusercontent.com/MrKonce/ozel-cs-repom/main/builds/TurkSinema_DiziBal_v8.cs3",
+      "version": 8,
+      "size": 139169,
+      "hash_checked": false,
+      "provider_check": "unverified",
+      "provider_reason": "dynamic-domain-missing",
+      "fallback_used": true,
+      "attempts": [
+        {
+          "repository": "F0Rextasy/bigbullapp-cs",
+          "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/builds/DiziBal.cs3",
+          "version": 11,
+          "result": "provider-unverified",
+          "provider_check": "unverified",
+          "provider_reason": "dizibal.org:unreachable"
+        },
+        {
+          "repository": "MrKonce/ozel-cs-repom",
+          "url": "https://raw.githubusercontent.com/MrKonce/ozel-cs-repom/main/builds/TurkSinema_DiziBal_v8.cs3",
+          "version": 8,
+          "result": "provider-unverified",
+          "provider_check": "unverified",
+          "provider_reason": "dynamic-domain-missing"
+        },
+        {
+          "repository": "Wiojelt/TurkSinema",
+          "url": "https://raw.githubusercontent.com/Wiojelt/TurkSinema/builds/DiziBal.cs3?v=067757c725c4",
+          "version": 8,
+          "result": "provider-unverified",
+          "provider_check": "unverified",
+          "provider_reason": "dynamic-domain-missing"
+        },
+        {
+          "repository": "pisovo-5031/TurkSinema",
+          "url": "https://raw.githubusercontent.com/Wiojelt/TurkSinema/builds/DiziBal.cs3?v=067757c725c4",
+          "version": 8,
+          "result": "provider-unverified",
+          "provider_check": "unverified",
+          "provider_reason": "dynamic-domain-missing"
+        },
+        {
+          "repository": "arcilingir/TurkSinema",
+          "url": "https://raw.githubusercontent.com/Wiojelt/TurkSinema/builds/DiziBal.cs3?v=067757c725c4",
+          "version": 8,
+          "result": "provider-unverified",
+          "provider_check": "unverified",
+          "provider_reason": "dynamic-domain-missing"
+        },
+        {
+          "repository": "lepotane/MRC-builds",
+          "url": "https://raw.githubusercontent.com/lepotane/MRC-builds/builds/DiziBal.cs3",
+          "version": 8,
+          "result": "provider-unverified",
+          "provider_check": "unverified",
+          "provider_reason": "dizibal.org:unreachable"
+        },
+        {
+          "repository": "re-cox/cloudstream-dizi-repo",
+          "url": "https://raw.githubusercontent.com/re-cox/cloudstream-dizi-repo/builds/DiziBal.cs3",
+          "version": 2,
+          "result": "provider-unverified",
+          "provider_check": "unverified",
+          "provider_reason": "dizibal.org:unreachable"
+        },
+        {
+          "repository": "dr-octagon/BronzeCloud",
+          "url": "https://raw.githubusercontent.com/dr-octagon/Cloudstream-BronzeCloud/builds/Dizibal_v2.cs3",
+          "version": 2,
+          "result": "provider-unverified",
+          "provider_check": "unverified",
+          "provider_reason": "dizibal.org:unreachable"
+        },
+        {
+          "repository": "YamanHarami/cs-eklentiler",
+          "url": "https://raw.githubusercontent.com/YamanHarami/cs-eklentiler/builds/DiziBal.cs3",
+          "version": 1,
+          "result": "provider-unverified",
+          "provider_check": "unverified",
+          "provider_reason": "no-urls"
+        },
+        {
+          "repository": "neoser1984/neowatch",
+          "url": "https://raw.githubusercontent.com/neoser1984/neowatch/builds/DiziBal.cs3",
+          "version": 1,
+          "result": "provider-unverified",
+          "provider_check": "unverified",
+          "provider_reason": "dizibal.org:unreachable"
+        },
+        {
+          "repository": "JustSadY/Cloudstream-Lykia",
+          "url": "https://raw.githubusercontent.com/JustSadY/Cloudstream-Lykia/builds/DiziBal.cs3",
+          "version": 1,
+          "result": "provider-unverified",
+          "provider_check": "unverified",
+          "provider_reason": "dizibal.org:unreachable"
+        },
+        {
+          "repository": "Sertel392/gencler",
+          "url": "https://raw.githubusercontent.com/UmayTrade/MyTV/builds/DiziBal.cs3",
+          "version": 1,
+          "result": "provider-unverified",
+          "provider_check": "unverified",
+          "provider_reason": "dizibal.org:unreachable"
+        },
+        {
+          "repository": "Bymesut1/Eklenti",
+          "url": "https://raw.githubusercontent.com/UmayTrade/MyTV/builds/DiziBal.cs3",
+          "version": 1,
+          "result": "provider-unverified",
+          "provider_check": "unverified",
+          "provider_reason": "dizibal.org:unreachable"
+        },
+        {
+          "repository": "adilem/MyTV",
+          "url": "https://raw.githubusercontent.com/UmayTrade/MyTV/builds/DiziBal.cs3",
+          "version": 1,
+          "result": "provider-unverified",
+          "provider_check": "unverified",
+          "provider_reason": "dizibal.org:unreachable"
+        },
+        {
+          "repository": "blackhope01/cloudstream-plugins",
+          "url": "https://raw.githubusercontent.com/blackhope01/cloudstream-plugins/builds/DiziBal.cs3",
+          "version": 1,
+          "result": "provider-unverified",
+          "provider_check": "unverified",
+          "provider_reason": "dizibal.org:unreachable"
+        }
+      ]
     },
     {
       "internal_name": "dizibol",
@@ -6487,6 +6555,20 @@
       "attempts": null
     },
     {
+      "internal_name": "turkcedizi",
+      "name": "TurkceDizi",
+      "status": "healthy",
+      "repository": "F0Rextasy/bigbullapp-cs",
+      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/builds/TurkceDizi.cs3",
+      "version": 17,
+      "size": 178836,
+      "hash_checked": true,
+      "provider_check": "reachable",
+      "provider_reason": "turkcedizi.com:alive",
+      "fallback_used": false,
+      "attempts": null
+    },
+    {
       "internal_name": "turkcerepoautoinstaller",
       "name": "TurkceRepoAutoInstaller",
       "status": "healthy",
@@ -7261,7 +7343,7 @@
       "internal_name": "4kfilmizlesene",
       "status": "rejected",
       "reason": "blacklisted",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "arcilingir/Dizi_Film_2",
@@ -7309,7 +7391,7 @@
       "internal_name": "ailetv",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "MrKonce/ozel-cs-repom",
@@ -7349,7 +7431,7 @@
       "internal_name": "altiyuzaltmisaltifilmizle",
       "status": "rejected",
       "reason": "blacklisted",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "MrKonce/ozel-cs-repom",
@@ -7389,7 +7471,7 @@
       "internal_name": "animeler",
       "status": "rejected",
       "reason": "blacklisted",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "adilem/cs-kraptor",
@@ -7453,7 +7535,7 @@
       "internal_name": "animely",
       "status": "rejected",
       "reason": "blacklisted",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "hrtestingx/hrcsrepofull",
@@ -7493,7 +7575,7 @@
       "internal_name": "animpow",
       "status": "rejected",
       "reason": "blacklisted",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "adilem/cs-kraptor",
@@ -7517,7 +7599,7 @@
       "internal_name": "anthologyplus",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "altigenay/cloudstream-eklentiler",
@@ -7533,7 +7615,7 @@
       "internal_name": "asidbdrama",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/TurkSinema",
@@ -7565,7 +7647,7 @@
       "internal_name": "asyaluna",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Kayracs3/Kayra",
@@ -7581,7 +7663,7 @@
       "internal_name": "belgeselxprovider",
       "status": "rejected",
       "reason": "corrupted-cs3-missing-dex",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "qera18/cloudstream-repo",
@@ -7597,7 +7679,7 @@
       "internal_name": "berkstream",
       "status": "rejected",
       "reason": "blacklisted",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "berkdemir18/BerkStream-Hub",
@@ -7613,7 +7695,7 @@
       "internal_name": "bicaps",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "F0Rextasy/bigbullapp-cs",
@@ -7626,10 +7708,29 @@
       ]
     },
     {
+      "internal_name": "canlidizi",
+      "name": "CanliDizi",
+      "status": "recheck",
+      "reason": "canlidizi.sbs:unreachable",
+      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/builds/CanliDizi.cs3",
+      "version": 11,
+      "checked_at": "2026-11-29T19:03:55Z",
+      "attempts": [
+        {
+          "repository": "F0Rextasy/bigbullapp-cs",
+          "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/builds/CanliDizi.cs3",
+          "version": 11,
+          "result": "provider-unverified",
+          "provider_check": "unverified",
+          "provider_reason": "canlidizi.sbs:unreachable"
+        }
+      ]
+    },
+    {
       "internal_name": "ciftd2m",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "PobloMert/PobloStream",
@@ -7677,7 +7778,7 @@
       "internal_name": "cinestream",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "dr-octagon/BronzeCloud",
@@ -7693,7 +7794,7 @@
       "internal_name": "cizgidizi",
       "status": "rejected",
       "reason": "status-down",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "lepotane/MRC-builds",
@@ -7709,7 +7810,7 @@
       "internal_name": "cncversedisneyplus",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "MrKonce/ozel-cs-repom",
@@ -7749,7 +7850,7 @@
       "internal_name": "cncversenetflix",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "MrKonce/ozel-cs-repom",
@@ -7789,7 +7890,7 @@
       "internal_name": "cncverseprimevideo",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "MrKonce/ozel-cs-repom",
@@ -7826,18 +7927,40 @@
       ]
     },
     {
-      "internal_name": "ddizibox",
-      "status": "rejected",
-      "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "internal_name": "ddizimag",
+      "name": "DDizimag",
+      "status": "recheck",
+      "reason": "ddizimag2.icu:unreachable",
+      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/builds/DDizimag.cs3",
+      "version": 10,
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "F0Rextasy/bigbullapp-cs",
-          "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/builds/DDiziBox.cs3",
-          "version": 4,
+          "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/builds/DDizimag.cs3",
+          "version": 10,
           "result": "provider-unverified",
           "provider_check": "unverified",
-          "provider_reason": "ddizibox.click:unreachable"
+          "provider_reason": "ddizimag2.icu:unreachable"
+        }
+      ]
+    },
+    {
+      "internal_name": "diziabi",
+      "name": "DiziAbi",
+      "status": "recheck",
+      "reason": "www.diziabi.net:unreachable",
+      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/builds/DiziAbi.cs3",
+      "version": 11,
+      "checked_at": "2026-11-29T19:03:55Z",
+      "attempts": [
+        {
+          "repository": "F0Rextasy/bigbullapp-cs",
+          "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/builds/DiziAbi.cs3",
+          "version": 11,
+          "result": "provider-unverified",
+          "provider_check": "unverified",
+          "provider_reason": "www.diziabi.net:unreachable"
         }
       ]
     },
@@ -7845,7 +7968,7 @@
       "internal_name": "diziboxprovider",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "sanjarkola-collab/cloudstream-turkce-dist",
@@ -7861,7 +7984,7 @@
       "internal_name": "dizifun",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "hrtestingx/hrcsrepofull",
@@ -7877,7 +8000,7 @@
       "internal_name": "dizifun - latte",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "GitLatte/Sinetech",
@@ -7893,7 +8016,7 @@
       "internal_name": "dizimore",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "hrtestingx/hrcsrepofull",
@@ -7909,7 +8032,7 @@
       "internal_name": "dizipal_feroxxkekik",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "MrKonce/ozel-cs-repom",
@@ -7925,7 +8048,7 @@
       "internal_name": "dizipal_ripplay",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "MrKonce/ozel-cs-repom",
@@ -7941,7 +8064,7 @@
       "internal_name": "dizipalguncel",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "neoser1984/neowatch",
@@ -7957,7 +8080,7 @@
       "internal_name": "dominotv",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "dr-octagon/BronzeCloud",
@@ -7981,7 +8104,7 @@
       "internal_name": "drama dizilerim",
       "status": "rejected",
       "reason": "invalid-status",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "MakotoTokioki/MakotoSkystream",
@@ -7997,7 +8120,7 @@
       "internal_name": "dramaflix",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/TurkSinema",
@@ -8029,7 +8152,7 @@
       "internal_name": "e-ki̇taplar",
       "status": "rejected",
       "reason": "bad-zip-file",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/WioKitap",
@@ -8045,7 +8168,7 @@
       "internal_name": "elodrama",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/TurkSinema",
@@ -8077,7 +8200,7 @@
       "internal_name": "epik novel",
       "status": "rejected",
       "reason": "bad-zip-file",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/WioKitap",
@@ -8093,7 +8216,7 @@
       "internal_name": "filmizleilk",
       "status": "rejected",
       "reason": "http-404",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "arcilingir/Dizi_Film_2",
@@ -8149,7 +8272,7 @@
       "internal_name": "filmi̇zlesene",
       "status": "rejected",
       "reason": "status-down",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "arcilingir/Dizi_Film_2",
@@ -8213,7 +8336,7 @@
       "internal_name": "fourkdizi",
       "status": "rejected",
       "reason": "status-down",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "dr-octagon/BronzeCloud",
@@ -8229,7 +8352,7 @@
       "internal_name": "freedrama",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/TurkSinema",
@@ -8269,7 +8392,7 @@
       "internal_name": "fullhdfilmi̇zlede",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "arcilingir/Dizi_Film_2",
@@ -8325,7 +8448,7 @@
       "internal_name": "gofilmizle - latte",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "GitLatte/Sinetech",
@@ -8341,7 +8464,7 @@
       "internal_name": "hdfilmcehennemi1",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Sertel392/gencler",
@@ -8373,7 +8496,7 @@
       "internal_name": "hdfilmcehennemiprovider",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "EmRe-35/cloudstream-eklentim",
@@ -8389,7 +8512,7 @@
       "internal_name": "hranime",
       "status": "rejected",
       "reason": "blacklisted",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "hrtestingx/hrcsrepo",
@@ -8405,7 +8528,7 @@
       "internal_name": "hrasiandrama",
       "status": "rejected",
       "reason": "blacklisted",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "hrtestingx/hrcsrepo",
@@ -8421,7 +8544,7 @@
       "internal_name": "hrkids",
       "status": "rejected",
       "reason": "blacklisted",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "hrtestingx/hrcsrepo",
@@ -8437,7 +8560,7 @@
       "internal_name": "hrseries",
       "status": "rejected",
       "reason": "blacklisted",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "hrtestingx/hrcsrepo",
@@ -8453,7 +8576,7 @@
       "internal_name": "izleai",
       "status": "rejected",
       "reason": "status-down",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "MrKonce/ozel-cs-repom",
@@ -8477,7 +8600,7 @@
       "internal_name": "koalatv",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "PobloMert/PobloStream",
@@ -8533,7 +8656,7 @@
       "internal_name": "matchora",
       "status": "rejected",
       "reason": "blacklisted",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/test",
@@ -8549,7 +8672,7 @@
       "internal_name": "mcdrama",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/TurkSinema",
@@ -8581,7 +8704,7 @@
       "internal_name": "microdrama",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/TurkSinema",
@@ -8621,7 +8744,7 @@
       "internal_name": "minutedrama",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/WioDrama",
@@ -8661,7 +8784,7 @@
       "internal_name": "mirrorverse",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "aytzey/cs-kraptor",
@@ -8701,7 +8824,7 @@
       "internal_name": "mtdrama",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/TurkSinema",
@@ -8733,7 +8856,7 @@
       "internal_name": "multistream",
       "status": "rejected",
       "reason": "blacklisted",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "vustomusto/cs-eklentilerim",
@@ -8749,7 +8872,7 @@
       "internal_name": "neoteshis",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "neoser1984/neowatch",
@@ -8765,7 +8888,7 @@
       "internal_name": "netshortlegacy",
       "status": "rejected",
       "reason": "status-down",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "hrtestingx/hrcsrepofull",
@@ -8781,7 +8904,7 @@
       "internal_name": "ownedsites",
       "status": "rejected",
       "reason": "blacklisted",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "MrKonce/ozel-cs-repom",
@@ -8805,7 +8928,7 @@
       "internal_name": "papazsports",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "PobloMert/PobloStream",
@@ -8861,7 +8984,7 @@
       "internal_name": "penguin squad",
       "status": "rejected",
       "reason": "bad-zip-file",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/WioKitap",
@@ -8877,7 +9000,7 @@
       "internal_name": "ragnar scans",
       "status": "rejected",
       "reason": "bad-zip-file",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/WioKitap",
@@ -8893,7 +9016,7 @@
       "internal_name": "rectvprovider",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "sanjarkola-collab/cloudstream-turkce-dist",
@@ -8909,7 +9032,7 @@
       "internal_name": "reelpulse",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Kayracs3/Kayra",
@@ -8925,7 +9048,7 @@
       "internal_name": "reeltu",
       "status": "rejected",
       "reason": "status-down",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "dr-octagon/BronzeCloud",
@@ -8941,7 +9064,7 @@
       "internal_name": "show tv",
       "status": "rejected",
       "reason": "invalid-status",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "MakotoTokioki/MakotoSkystream",
@@ -8957,7 +9080,7 @@
       "internal_name": "sportsreplay",
       "status": "rejected",
       "reason": "blacklisted",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/TurkSinema",
@@ -8989,7 +9112,7 @@
       "internal_name": "star tv",
       "status": "rejected",
       "reason": "invalid-status",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "MakotoTokioki/MakotoSkystream",
@@ -9005,7 +9128,7 @@
       "internal_name": "tafdi",
       "status": "rejected",
       "reason": "status-down",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "arcilingir/Dizi_Film",
@@ -9053,7 +9176,7 @@
       "internal_name": "timstreams",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "PobloMert/PobloStream",
@@ -9077,7 +9200,7 @@
       "internal_name": "tmdbprovider",
       "status": "rejected",
       "reason": "status-down",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "blackhope01/cloudstream-plugins",
@@ -9093,7 +9216,7 @@
       "internal_name": "tortuga çeviri",
       "status": "rejected",
       "reason": "bad-zip-file",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/WioKitap",
@@ -9109,7 +9232,7 @@
       "internal_name": "trasyalog",
       "status": "rejected",
       "reason": "status-down",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "MrKonce/ozel-cs-repom",
@@ -9189,7 +9312,7 @@
       "internal_name": "trydrama",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/WioDrama",
@@ -9229,7 +9352,7 @@
       "internal_name": "turkanimeprovider",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "sanjarkola-collab/cloudstream-turkce-dist",
@@ -9242,26 +9365,10 @@
       ]
     },
     {
-      "internal_name": "turkcedizi",
-      "status": "rejected",
-      "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
-      "attempts": [
-        {
-          "repository": "F0Rextasy/bigbullapp-cs",
-          "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/builds/TurkceDizi.cs3",
-          "version": 17,
-          "result": "provider-unverified",
-          "provider_check": "unverified",
-          "provider_reason": "turkcedizi.com:unreachable"
-        }
-      ]
-    },
-    {
       "internal_name": "turkdizileri",
       "status": "rejected",
       "reason": "blacklisted",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "aytzey/cs-kraptor",
@@ -9301,7 +9408,7 @@
       "internal_name": "turkishcinestream",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "pisovo-5031/WioSinema",
@@ -9333,7 +9440,7 @@
       "internal_name": "turkspor",
       "status": "rejected",
       "reason": "blacklisted",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "MrKonce/ozel-cs-repom",
@@ -9373,7 +9480,7 @@
       "internal_name": "türkçe manga",
       "status": "rejected",
       "reason": "bad-zip-file",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/WioKitap",
@@ -9389,7 +9496,7 @@
       "internal_name": "uzay manga",
       "status": "rejected",
       "reason": "bad-zip-file",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/WioKitap",
@@ -9405,7 +9512,7 @@
       "internal_name": "vegoltv",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/TurkSpor",
@@ -9437,7 +9544,7 @@
       "internal_name": "viontv",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "PobloMert/PobloStream",
@@ -9493,7 +9600,7 @@
       "internal_name": "vivoxspor",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/TurkSpor",
@@ -9525,7 +9632,7 @@
       "internal_name": "webnoveloku",
       "status": "rejected",
       "reason": "bad-zip-file",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/WioKitap",
@@ -9541,7 +9648,7 @@
       "internal_name": "wfilmi̇zle",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "arcilingir/Dizi_Film_2",
@@ -9605,7 +9712,7 @@
       "internal_name": "wioiptvpanels",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/TurkSinema",
@@ -9637,7 +9744,7 @@
       "internal_name": "wiojeltspor",
       "status": "rejected",
       "reason": "status-down",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/TurkSpor",
@@ -9677,7 +9784,7 @@
       "internal_name": "wiomulti",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "Wiojelt/TurkSpor",
@@ -9709,7 +9816,7 @@
       "internal_name": "yabancidiziprovider",
       "status": "rejected",
       "reason": "provider-unverified",
-      "checked_at": "2026-11-29T18:03:51Z",
+      "checked_at": "2026-11-29T19:03:55Z",
       "attempts": [
         {
           "repository": "EmRe-35/cloudstream-eklentim",
