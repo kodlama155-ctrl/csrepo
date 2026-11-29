@@ -21,6 +21,11 @@ IMPORTANT_REPOSITORIES = (
 
 README_AUTO_START = "<!-- AUTO_REPOS_START -->"
 README_AUTO_END = "<!-- AUTO_REPOS_END -->"
+# Köprü satırı kendi işaretleriyle sarılır: telefon yükleme yaptığında yalnızca
+# bu blok yenilenir, tablo CI'nın ürettiği hâliyle kalır.
+BRIDGE_AUTO_START = "<!-- BRIDGE_START -->"
+BRIDGE_AUTO_END = "<!-- BRIDGE_END -->"
+BRIDGE_LINE_PREFIX = "**Köprü:**"
 
 
 def markdown_cell(value) -> str:
@@ -36,9 +41,8 @@ def bridge_age_text(minutes: int) -> str:
     return f"{hours // 24} gün önce"
 
 
-def bridge_status_line() -> str | None:
-    """Telefon köprüsünün son tarama özeti (README için)."""
-    payload = scan_utils.load_json(scan_utils.DATA / "health.json", None)
+def bridge_status_line_for(payload) -> str | None:
+    """Verilen köprü raporundan README satırını üretir."""
     if not isinstance(payload, dict) or not payload.get("generated_at"):
         return None
     stamp = parse_iso(payload.get("generated_at"))
@@ -49,13 +53,54 @@ def bridge_status_line() -> str | None:
     total = int(payload.get("total") or 0)
     done = int(payload.get("done") or 0)
     line = (
-        f"**Köprü:** son tarama {bridge_age_text(minutes)} — "
+        f"{BRIDGE_LINE_PREFIX} son tarama {bridge_age_text(minutes)} — "
         f"son turda ok {counts['ok']}, alive {counts['alive']}, dead {counts['dead']}, unknown {counts['unknown']} "
         f"({done}/{total} eklenti)"
     )
     if minutes >= 24 * 60:
         line += " — **UYARI: telefon sessiz**"
     return line
+
+
+def bridge_status_line() -> str | None:
+    """Telefon köprüsünün son tarama özeti (README için)."""
+    return bridge_status_line_for(scan_utils.load_json(scan_utils.DATA / "health.json", None))
+
+
+def bridge_readme_text(root: Path, payload) -> str | None:
+    """Köprü bloğunu güncel rapora göre yeniden yazar.
+
+    Yalnızca köprü bloğuna dokunur; repo tablosu CI tarafından üretilmeye devam eder.
+    README yoksa, köprü satırı hiç yoksa ya da metin değişmiyorsa ``None`` döner.
+    """
+    readme_path = root / "README.md"
+    try:
+        current = readme_path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return None
+
+    line = bridge_status_line_for(payload)
+    if line is None:
+        return None
+
+    if BRIDGE_AUTO_START in current and BRIDGE_AUTO_END in current:
+        before = current.split(BRIDGE_AUTO_START, 1)[0]
+        after = current.split(BRIDGE_AUTO_END, 1)[1]
+        new_text = f"{before}{BRIDGE_AUTO_START}\n{line}\n{BRIDGE_AUTO_END}{after}"
+    else:
+        # İşaretsiz eski satır: tüm satırı değiştir ve işaretleri ekle.
+        rows = current.splitlines()
+        index = next((i for i, row in enumerate(rows) if row.startswith(BRIDGE_LINE_PREFIX)), None)
+        if index is None:
+            return None
+        rows[index] = f"{BRIDGE_AUTO_START}\n{line}\n{BRIDGE_AUTO_END}"
+        new_text = "\n".join(rows)
+        if current.endswith("\n"):
+            new_text += "\n"
+
+    if new_text == current:
+        return None
+    return new_text
 
 
 def build_main_readme(repos: list[dict], bundle: dict, generated_at: str, *, output_root: Path | None = None):
@@ -73,7 +118,9 @@ def build_main_readme(repos: list[dict], bundle: dict, generated_at: str, *, out
     ]
     bridge = bridge_status_line()
     if bridge:
+        lines.append(BRIDGE_AUTO_START)
         lines.append(bridge)
+        lines.append(BRIDGE_AUTO_END)
         lines.append("")
     lines.extend([
         "| Repo | Durum | Eklenti | Kısa kod / adres | Uzun repo.json |",

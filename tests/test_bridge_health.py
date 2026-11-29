@@ -63,6 +63,24 @@ class BridgeHealthTests(unittest.TestCase):
         summary = json.loads(self.module.SUMMARY_PATH.read_text(encoding="utf-8"))
         self.assertEqual(summary["matched"], 2)
 
+    def test_readme_sync_stays_inside_work_root(self):
+        # README, health.json'un kökünde aranır: testler gerçek README'yi ezmemeli.
+        alfa = {"internalName": "Alfa", "version": 1, "url": "https://example.org/alfa.cs3"}
+        self.write(self.module.PLUGINS_PATH, [alfa])
+        self.write(self.module.HEALTH_PATH, {
+            "generated_at": self.stamp(),
+            "total": 1, "done": 1, "ok": 1, "empty": 0, "dead": 0,
+            "plugins": [{**alfa, "status": "ok", "links": 1, "ms": 100}],
+        })
+        readme = self.root / "README.md"
+        readme.write_text("# x\n\n**Köprü:** eski satır (1/1 eklenti)\n", encoding="utf-8")
+
+        self.assertEqual(self.module.main(), 0)
+
+        text = readme.read_text(encoding="utf-8")
+        self.assertIn("<!-- BRIDGE_START -->", text)
+        self.assertNotIn("eski satır", text)
+
     def test_leaves_plugins_without_health_untouched(self):
         alfa = {"internalName": "Alfa", "version": 1, "url": "https://example.org/alfa.cs3"}
         self.write(self.module.PLUGINS_PATH, [alfa, {"internalName": "Gama"}])

@@ -212,6 +212,30 @@ def apply_results(results, plugins):
     return matched, removed, remaining
 
 
+def sync_readme_bridge() -> bool:
+    """README'deki köprü satırını güncel ``data/health.json`` ile eşitler.
+
+    ``bridge_health.py`` her yüklemeden sonra çalıştığı için telefonun yazdığı
+    rapor ile README'deki sayı ayrışmaz. Repo tablosuna dokunulmaz.
+    """
+    if __package__ is None:
+        # Doğrudan betik olarak çalıştırıldığında `scanner` paketi import edilebilir olmalı.
+        import sys
+
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from scanner.catalog import bridge_readme_text
+
+    health = load_json(HEALTH_PATH, None)
+    # README, işlenen health.json ile aynı kökte aranır; HEALTH_PATH yönlendirilirse
+    # (testler, ayrı çalışma klasörü) README de o kökte kalır.
+    text = bridge_readme_text(HEALTH_PATH.parent.parent, health)
+    if text is None:
+        return False
+    (HEALTH_PATH.parent.parent / "README.md").write_text(text, encoding="utf-8")
+    print("bridge health: README köprü satırı güncellendi")
+    return True
+
+
 def main() -> int:
     plugins = load_json(PLUGINS_PATH, [])
     if not isinstance(plugins, list) or not plugins:
@@ -265,6 +289,7 @@ def main() -> int:
             f"bridge health: {matched} eslesti, {len(removed)} cikarildi "
             f"(ok={summary['ok']}, empty={summary['empty']}, dead={summary['dead']})"
         )
+        sync_readme_bridge()
     return 0
 
 
