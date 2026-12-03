@@ -274,6 +274,67 @@ class BridgeHealthTests(unittest.TestCase):
         self.assertNotIn("bridge", plugins[0])
         self.assertEqual(self.results()["plugins"], [])
 
+    def test_resent_result_with_new_report_date_is_not_counted_again(self):
+        """Köprü yeniden test etmeden eski sonucu yeni tarihle gönderiyordu.
+
+        Telefonda görülen gerçek durum: tek bir ölü test (checkedAt aynı) üç ayrı
+        raporla geldi ve eklenti 3 kez ölü sayılıp listeden çıkarıldı.
+        """
+        plugin = {"internalName": "Olu", "name": "Olu", "version": 1, "url": "https://example.org/olu.cs3"}
+        tested = int((datetime.now(timezone.utc) - timedelta(hours=6)).timestamp() * 1000)
+        for hours_later in (0, 6, 12):
+            report = (datetime.now(timezone.utc) + timedelta(hours=hours_later)).replace(microsecond=0)
+            self.write(self.module.PLUGINS_PATH, [dict(plugin)])
+            self.write(self.module.HEALTH_PATH, {
+                "generated_at": report.isoformat().replace("+00:00", "Z"),
+                "plugins": [{**plugin, "status": "dead", "checkedAt": tested}],
+            })
+            self.assertEqual(self.module.main(), 0)
+
+        plugins = json.loads(self.module.PLUGINS_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(len(plugins), 1)
+        self.assertEqual(plugins[0]["bridge"]["dead_streak"], 1)
+
+    def test_each_real_retest_is_counted(self):
+        plugin = {"internalName": "Olu", "name": "Olu", "version": 1, "url": "https://example.org/olu.cs3"}
+        start = datetime.now(timezone.utc) - timedelta(days=3)
+        for day in range(3):
+            tested = int((start + timedelta(days=day)).timestamp() * 1000)
+            self.write(self.module.PLUGINS_PATH, [dict(plugin)])
+            self.write(self.module.HEALTH_PATH, {
+                "generated_at": self.stamp(),
+                "plugins": [{**plugin, "status": "dead", "checkedAt": tested}],
+            })
+            self.assertEqual(self.module.main(), 0)
+
+        plugins = json.loads(self.module.PLUGINS_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(plugins, [])
+        self.assertEqual(self.results()["plugins"][0]["dead_streak"], 3)
+
+    def test_legacy_streaks_are_reset_once(self):
+        """Eski sürümün şişirdiği ölü sayıları sıfırlanır; eklenti listeye geri döner."""
+        plugin = {"internalName": "Olu", "name": "Olu", "version": 1, "url": "https://example.org/olu.cs3"}
+        self.write(self.module.RESULTS_PATH, {
+            "generated_at": self.stamp(),
+            "plugins": [{**plugin, "internal_name": "olu", "status": "dead", "dead_streak": 3,
+                         "checked_at": self.stamp()}],
+        })
+        self.write(self.module.PLUGINS_PATH, [dict(plugin)])
+
+        self.assertEqual(self.module.main(), 0)
+
+        plugins = json.loads(self.module.PLUGINS_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(len(plugins), 1)
+        self.assertEqual(plugins[0]["bridge"]["dead_streak"], 0)
+        saved = self.results()
+        self.assertEqual(saved["schema"], self.module.RESULTS_SCHEMA)
+
+        # Ikinci calismada sifirlama tekrarlanmaz: yeni sayim korunur.
+        self.write(self.module.RESULTS_PATH, {**saved, "plugins": [{**saved["plugins"][0], "dead_streak": 2}]})
+        self.write(self.module.PLUGINS_PATH, [dict(plugin)])
+        self.assertEqual(self.module.main(), 0)
+        self.assertEqual(self.results()["plugins"][0]["dead_streak"], 2)
+
     def test_changed_file_does_not_inherit_dead_streak(self):
         old = {"internalName": "Alfa", "version": 1, "url": "https://example.org/alfa.cs3"}
         new = {**old, "version": 2, "url": "https://example.org/alfa-v2.cs3"}

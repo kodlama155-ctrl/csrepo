@@ -37,6 +37,8 @@ RESULTS_PATH = ROOT / "data" / "bridge-results.json"
 MAX_AGE_DAYS = 14
 RESULTS_MAX_AGE_DAYS = 7
 REMOVE_AFTER_DEAD_STREAK = 3
+# 2: ölü sayısı her eklentinin kendi test zamanına göre tutulur (1: rapor tarihine göre).
+RESULTS_SCHEMA = 2
 
 
 def load_json(path: Path, default):
@@ -135,11 +137,40 @@ def prune_results(results: dict[str, dict]) -> dict[str, dict]:
     }
 
 
+def results_schema(path: Path) -> int:
+    payload = load_json(path, None)
+    if isinstance(payload, dict) and isinstance(payload.get("schema"), int):
+        return payload["schema"]
+    return 1
+
+
+def reset_legacy_streaks(results: dict[str, dict]) -> dict[str, dict]:
+    """Eski sürümün ölü sayıları güvenilmez; tek bir test birkaç kez sayılmış olabilir.
+
+    Sayılar sıfırlanır, son durum korunur. Listeden haksız yere düşen eklentiler
+    böylece listeye geri döner ve köprünün yeni testleriyle yeniden sayılır.
+    """
+    return {key: {**record, "dead_streak": 0} for key, record in results.items()}
+
+
+def tested_at(row, fallback: str | None) -> str | None:
+    """Eklentinin gerçek test zamanı.
+
+    Köprü raporu her yazılışta ``generated_at`` alanını yeniler; yeniden test
+    edilmeyen eklentinin eski sonucu da yeni tarihle gelir. Bu yüzden her
+    eklentinin kendi ``checkedAt`` (ms) alanı esas alınır.
+    """
+    value = row.get("checkedAt") if isinstance(row, dict) else None
+    if isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0:
+        moment = datetime.fromtimestamp(value / 1000, tz=timezone.utc).replace(microsecond=0)
+        return moment.isoformat().replace("+00:00", "Z")
+    return fallback
+
+
 def update_results(results, health, plugins):
     """Taze köprü raporunu kalıcı kayıtlara işler; unknown sayılmaz."""
     index = {plugin_key(plugin): plugin for plugin in plugins}
-    stamp = health.get("generated_at")
-    report_time = parse_stamp(stamp)
+    report_stamp = health.get("generated_at")
     for row in health.get("plugins") or []:
         key = plugin_key(row)
         plugin = index.get(key)
@@ -150,11 +181,13 @@ def update_results(results, health, plugins):
         if status not in ("ok", "alive", "dead"):
             continue
 
+        stamp = tested_at(row, report_stamp)
+        test_time = parse_stamp(stamp)
         previous = results.get(key)
-        if previous is not None and report_time is not None:
+        if previous is not None and test_time is not None:
             previous_time = parse_stamp(previous.get("checked_at"))
-            if previous_time is not None and report_time <= previous_time:
-                # Aynı rapor tekrar okundu; ölü sayısı iki kez artmasın.
+            if previous_time is not None and test_time <= previous_time:
+                # Aynı test sonucu yeni bir raporla tekrar geldi; ölü sayısı artmasın.
                 continue
 
         same_file = previous is not None and record_matches_plugin(previous, plugin)
@@ -243,6 +276,9 @@ def main() -> int:
         return 1
 
     results = prune_results(load_results(RESULTS_PATH))
+    if results_schema(RESULTS_PATH) < RESULTS_SCHEMA:
+        results = reset_legacy_streaks(results)
+        print("bridge health: eski olu sayilari sifirlandi (tek test birden fazla sayilmisti)")
 
     health = load_json(HEALTH_PATH, None)
     if not isinstance(health, dict):
@@ -282,6 +318,8 @@ def main() -> int:
         SUMMARY_PATH: json_bytes(summary),
         RESULTS_PATH: json_bytes({
             "generated_at": now_iso(),
+            # Eski kayıtların sayımı rapor tarihine göre yapılmıştı; bu işaret yoksa sayım sıfırlanır.
+            "schema": RESULTS_SCHEMA,
             "plugins": [results[key] for key in sorted(results)],
         }),
     }):

@@ -20,7 +20,7 @@ LABELS = {
 }
 BUNDLE_FILES = (
     "plugins-x92.json", "repo-x92.json", "plugins.json", "repo.json",
-    "data/plugin-health.json", "data/live-plugins.json",
+    "data/plugin-health.json", "data/live-plugins.json", "data/bridge-candidates.json",
 )
 OUTPUT_FILES = BUNDLE_FILES + (
     "README.md", "repos-db.json", "catalog.md", "data/catalog.json", "data/ranking.json",

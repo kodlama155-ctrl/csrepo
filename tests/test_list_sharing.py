@@ -79,6 +79,9 @@ class ListSharingTests(unittest.TestCase):
         self.assertEqual([r["plugin_count"] for r in repos], [1, 1])
         self.assertEqual(len(plugins), 1)
         self.assertEqual(health["plugins"][0]["repository"], "example/repo-a")
+        # Köprü tam listeyi test eder; bu liste köprü sonuçlarıyla süzülmez.
+        candidates = json.loads((scan_utils.DATA / "bridge-candidates.json").read_text(encoding="utf-8"))
+        self.assertEqual(candidates, plugins)
 
     def test_raw_github_address_aliases_and_cache_busters_share_one_download(self):
         first = SHARED_URL + "?v=111"

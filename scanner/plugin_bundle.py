@@ -290,6 +290,10 @@ def build_cloudstream_bundle(
 
     PRIVATE_MANIFEST = "repo-x92.json"
     PRIVATE_PLUGINS = "plugins-x92.json"
+    # Telefon köprüsü bu tam listeyi test eder. Ana liste köprü sonuçlarıyla süzülür;
+    # köprü yalnızca ana listeye baksaydı listeden düşen eklenti hiç yeniden denenmez,
+    # site düzelse de geri dönemezdi.
+    BRIDGE_CANDIDATES = "data/bridge-candidates.json"
 
     repo_manifest = {
         "name": "EmirTV",
@@ -339,6 +343,8 @@ def build_cloudstream_bundle(
     target_root = scan_utils.ROOT if output_root is None else output_root
     target_data = scan_utils.DATA if output_root is None else output_root / "data"
     save_json(target_root / PRIVATE_PLUGINS, published)
+    # Köprü süzmesinden önceki hâli: ana liste bridge_health.py tarafından süzülür, bu dosya süzülmez.
+    save_json(target_root / BRIDGE_CANDIDATES, published)
     save_json(target_data / "live-plugins.json", select_live_plugins(published))
     save_json(target_root / PRIVATE_MANIFEST, repo_manifest)
     save_json(target_root / "plugins.json", [])
