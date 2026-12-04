@@ -49,12 +49,13 @@ def bridge_status_line_for(payload) -> str | None:
     if stamp == datetime.min.replace(tzinfo=timezone.utc):
         return None
     minutes = max(int((datetime.now(timezone.utc) - stamp).total_seconds() // 60), 0)
-    counts = {key: int(payload.get(key) or 0) for key in ("ok", "alive", "dead", "unknown")}
+    counts = {key: int(payload.get(key) or 0) for key in ("ok", "partial", "alive", "dead", "unknown")}
     total = int(payload.get("total") or 0)
     done = int(payload.get("done") or 0)
     line = (
         f"{BRIDGE_LINE_PREFIX} son tarama {bridge_age_text(minutes)} — "
-        f"son turda ok {counts['ok']}, alive {counts['alive']}, dead {counts['dead']}, unknown {counts['unknown']} "
+        f"son turda ok {counts['ok']}, partial {counts['partial']}, alive {counts['alive']}, "
+        f"dead {counts['dead']}, unknown {counts['unknown']} "
         f"({done}/{total} eklenti)"
     )
     if minutes >= 24 * 60:

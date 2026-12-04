@@ -16,9 +16,11 @@ on:
 permissions:
   contents: write
 
+# Telefon taramayı kendisi başlatıyor; yeni istek çalışan taramayı iptal etmez, sıraya girer.
+# Aynı grup "Publish bridge results" ile ortaktır: ikisi aynı anda yazmaz.
 concurrency:
   group: cloudstream-repo-scan
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   scan:

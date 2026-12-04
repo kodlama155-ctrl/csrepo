@@ -24,6 +24,8 @@ class BridgeHealthTests(unittest.TestCase):
         root = Path(self.tmp.name)
         self.module.HEALTH_PATH = root / "data" / "health.json"
         self.module.PLUGINS_PATH = root / "plugins-x92.json"
+        # Taban liste yoksa yayınlanan liste kullanılır; testler gerçek dosyaya dokunmamalı.
+        self.module.CANDIDATES_PATH = root / "data" / "bridge-candidates.json"
         self.module.LIVE_PLUGINS_PATH = root / "data" / "live-plugins.json"
         self.module.SUMMARY_PATH = root / "data" / "bridge-health.json"
         self.module.RESULTS_PATH = root / "data" / "bridge-results.json"
@@ -334,6 +336,102 @@ class BridgeHealthTests(unittest.TestCase):
         self.write(self.module.PLUGINS_PATH, [dict(plugin)])
         self.assertEqual(self.module.main(), 0)
         self.assertEqual(self.results()["plugins"][0]["dead_streak"], 2)
+
+    def many_plugins(self, count):
+        return [
+            {"internalName": f"P{index}", "name": f"P{index}", "version": 1,
+             "url": f"https://example.org/p{index}.cs3"}
+            for index in range(count)
+        ]
+
+    def test_incomplete_report_is_not_applied_and_readme_keeps_last_summary(self):
+        """Telefondaki kısa deneme (2 eklenti) tam sonucun yerine geçmemeli."""
+        plugins = self.many_plugins(30)
+        self.write(self.module.PLUGINS_PATH, plugins)
+        self.write(self.module.SUMMARY_PATH, {
+            "generated_at": self.stamp(), "total": 30, "done": 30, "ok": 25, "dead": 5,
+            "plugins": [{"internalName": "P0", "status": "ok"}],
+        })
+        readme = self.root / "README.md"
+        readme.write_text("# x\n\n<!-- BRIDGE_START -->\neski\n<!-- BRIDGE_END -->\n", encoding="utf-8")
+        self.write(self.module.HEALTH_PATH, {
+            "generated_at": self.stamp(), "total": 2, "done": 2, "ok": 0, "dead": 2,
+            "plugins": [{**plugin, "status": "dead"} for plugin in plugins[:2]],
+        })
+
+        self.assertEqual(self.module.main(), 0)
+
+        saved = json.loads(self.module.PLUGINS_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(len(saved), 30)
+        self.assertTrue(all("bridge" not in plugin for plugin in saved))
+        self.assertEqual(self.results()["plugins"], [])
+        summary = json.loads(self.module.SUMMARY_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(summary["total"], 30)
+        self.assertEqual(summary["rejected_report"]["plugins"], 2)
+        text = readme.read_text(encoding="utf-8")
+        self.assertIn("30/30 eklenti", text)
+        self.assertNotIn("2/2 eklenti", text)
+
+    def test_report_smaller_than_its_own_list_is_rejected(self):
+        plugins = self.many_plugins(3)
+        self.write(self.module.PLUGINS_PATH, plugins)
+        self.write(self.module.HEALTH_PATH, {
+            "generated_at": self.stamp(), "list_size": 3,
+            "plugins": [{**plugins[0], "status": "dead"}],
+        })
+
+        self.assertEqual(self.module.main(), 0)
+
+        self.assertEqual(self.results()["plugins"], [])
+
+    def test_complete_report_of_large_list_is_applied(self):
+        plugins = self.many_plugins(30)
+        saved = self.run_scan("dead", plugins)
+        self.assertEqual(len(saved), 30)
+        self.assertTrue(all(plugin["bridge"]["dead_streak"] == 1 for plugin in saved))
+
+    def test_partial_keeps_plugin_and_resets_dead_streak(self):
+        plugin = {"internalName": "Yarim", "name": "Yarim", "version": 1, "url": "https://example.org/y.cs3"}
+        self.run_scan("dead", [dict(plugin)])
+        self.run_scan("dead", [dict(plugin)])
+        plugins = self.run_scan("partial", [dict(plugin)])
+        self.assertEqual(plugins[0]["bridge"]["status"], "partial")
+        self.assertEqual(plugins[0]["bridge"]["dead_streak"], 0)
+        plugins = self.run_scan("dead", [dict(plugin)])
+        self.assertEqual(len(plugins), 1)
+
+    def test_candidates_list_lets_fixed_plugin_return_without_full_scan(self):
+        """Tek başına "yayınla" çalışmasında süzülmüş liste taban alınmamalı."""
+        back = {"internalName": "Geri", "name": "Geri", "version": 1, "url": "https://example.org/g.cs3"}
+        other = {"internalName": "Diger", "name": "Diger", "version": 1, "url": "https://example.org/d.cs3"}
+        self.write(self.module.PLUGINS_PATH, [dict(other)])
+        self.write(self.module.CANDIDATES_PATH, [dict(back), dict(other)])
+        self.write(self.module.HEALTH_PATH, {
+            "generated_at": self.stamp(),
+            "plugins": [{**back, "status": "ok"}, {**other, "status": "ok"}],
+        })
+
+        self.assertEqual(self.module.main(), 0)
+
+        saved = json.loads(self.module.PLUGINS_PATH.read_text(encoding="utf-8"))
+        self.assertEqual([plugin["internalName"] for plugin in saved], ["Geri", "Diger"])
+
+    def test_reset_streaks_flag_starts_everyone_from_zero(self):
+        plugin = {"internalName": "Olu", "name": "Olu", "version": 1, "url": "https://example.org/olu.cs3"}
+        self.run_scan("dead", [dict(plugin)])
+        self.run_scan("dead", [dict(plugin)])
+        self.assertEqual(self.results()["plugins"][0]["dead_streak"], 2)
+
+        self.scan_tick += 1
+        stamp = (datetime.now(timezone.utc) + timedelta(minutes=self.scan_tick)).replace(
+            microsecond=0).isoformat().replace("+00:00", "Z")
+        self.write(self.module.PLUGINS_PATH, [dict(plugin)])
+        self.write(self.module.HEALTH_PATH, {
+            "generated_at": stamp, "plugins": [{**plugin, "status": "dead"}],
+        })
+        self.assertEqual(self.module.main(["--reset-streaks"]), 0)
+
+        self.assertEqual(self.results()["plugins"][0]["dead_streak"], 1)
 
     def test_changed_file_does_not_inherit_dead_streak(self):
         old = {"internalName": "Alfa", "version": 1, "url": "https://example.org/alfa.cs3"}

@@ -12,10 +12,19 @@ köprü sonuçları kaybolmaz. Üst üste 3 kez ölü çıkan eklenti listeden
 
 Ana liste `plugins-x92.json`, canlı TV listesi `data/live-plugins.json`
 ve tarama özeti `data/bridge-health.json` dosyasına yazılır.
+
+Taban liste `data/bridge-candidates.json` dosyasıdır (köprü süzmesinden önceki
+tam liste). Böylece betik tam tarama olmadan tek başına çalıştırıldığında da
+listeden çıkmış ama düzelmiş eklenti listeye geri dönebilir.
+
+Listedeki eklentilerin çoğunu içermeyen rapor (ör. telefonda yapılan kısa bir
+deneme) işlenmez; kayıtlı sonuçlar ve önceki özet korunur.
 """
 from __future__ import annotations
 
+import argparse
 import json
+import sys
 from datetime import datetime, timedelta, timezone
 from os import linesep
 from pathlib import Path
@@ -30,6 +39,7 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 HEALTH_PATH = ROOT / "data" / "health.json"
 PLUGINS_PATH = ROOT / "plugins-x92.json"
+CANDIDATES_PATH = ROOT / "data" / "bridge-candidates.json"
 LIVE_PLUGINS_PATH = ROOT / "data" / "live-plugins.json"
 SUMMARY_PATH = ROOT / "data" / "bridge-health.json"
 RESULTS_PATH = ROOT / "data" / "bridge-results.json"
@@ -39,6 +49,17 @@ RESULTS_MAX_AGE_DAYS = 7
 REMOVE_AFTER_DEAD_STREAK = 3
 # 2: ölü sayısı her eklentinin kendi test zamanına göre tutulur (1: rapor tarihine göre).
 RESULTS_SCHEMA = 2
+
+# Gerçek test sonucu sayılan durumlar. "partial" (yarım çalışıyor) listede kalır.
+# "unknown" (telefon/internet sorunu) hiç sayılmaz: ölü sayacını ne artırır ne sıfırlar.
+TESTED_STATUSES = ("ok", "partial", "alive", "dead")
+
+# Rapor, taban listenin en az bu oranını kapsamalı; yoksa eksik sayılır ve işlenmez.
+MIN_REPORT_COVERAGE = 0.9
+# Bu sayıdan küçük listelerde kapsama oranı aranmaz (tek tük eklentili denemeler/testler).
+MIN_LIST_FOR_COVERAGE = 20
+
+SUMMARY_FIELDS = ("generated_at", "source", "total", "done", "ok", "partial", "empty", "dead", "unknown")
 
 
 def load_json(path: Path, default):
@@ -178,7 +199,7 @@ def update_results(results, health, plugins):
             continue
 
         status = str(row.get("status") or "").strip().lower()
-        if status not in ("ok", "alive", "dead"):
+        if status not in TESTED_STATUSES:
             continue
 
         stamp = tested_at(row, report_stamp)
@@ -210,6 +231,29 @@ def update_results(results, health, plugins):
             "dead_streak": streak,
         }
     return results
+
+
+def load_base_plugins():
+    """Köprü süzmesinden önceki tam liste; yoksa yayınlanan liste."""
+    candidates = load_json(CANDIDATES_PATH, None)
+    if isinstance(candidates, list) and candidates:
+        return candidates
+    return load_json(PLUGINS_PATH, [])
+
+
+def report_problem(health, plugins) -> str | None:
+    """Rapor listeyi yeterince kapsamıyorsa nedenini döndürür; sorun yoksa ``None``."""
+    rows = [row for row in health.get("plugins") or [] if isinstance(row, dict)]
+    list_size = health.get("list_size")
+    if isinstance(list_size, int) and not isinstance(list_size, bool) and len(rows) < list_size:
+        return f"eksik rapor: {len(rows)}/{list_size} eklenti"
+    if len(plugins) < MIN_LIST_FOR_COVERAGE:
+        return None
+    reported = {plugin_key(row) for row in rows}
+    covered = sum(1 for plugin in plugins if plugin_key(plugin) in reported)
+    if covered < len(plugins) * MIN_REPORT_COVERAGE:
+        return f"eksik rapor: listedeki {len(plugins)} eklentinin {covered} tanesi var"
+    return None
 
 
 def apply_results(results, plugins):
@@ -245,20 +289,19 @@ def apply_results(results, plugins):
     return matched, removed, remaining
 
 
-def sync_readme_bridge() -> bool:
-    """README'deki köprü satırını güncel ``data/health.json`` ile eşitler.
+def sync_readme_bridge(payload=None) -> bool:
+    """README'deki köprü satırını kabul edilen son köprü raporuyla eşitler.
 
-    ``bridge_health.py`` her yüklemeden sonra çalıştığı için telefonun yazdığı
-    rapor ile README'deki sayı ayrışmaz. Repo tablosuna dokunulmaz.
+    ``payload`` verilmezse ``data/health.json`` kullanılır. Eksik rapor reddedildiğinde
+    çağıran önceki özeti verir; böylece README'de "2/2 eklenti" gibi yanlış sayı görünmez.
+    Repo tablosuna dokunulmaz.
     """
     if __package__ is None:
         # Doğrudan betik olarak çalıştırıldığında `scanner` paketi import edilebilir olmalı.
-        import sys
-
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from scanner.catalog import bridge_readme_text
 
-    health = load_json(HEALTH_PATH, None)
+    health = load_json(HEALTH_PATH, None) if payload is None else payload
     # README, işlenen health.json ile aynı kökte aranır; HEALTH_PATH yönlendirilirse
     # (testler, ayrı çalışma klasörü) README de o kökte kalır.
     text = bridge_readme_text(HEALTH_PATH.parent.parent, health)
@@ -269,8 +312,18 @@ def sync_readme_bridge() -> bool:
     return True
 
 
-def main() -> int:
-    plugins = load_json(PLUGINS_PATH, [])
+def parse_args(argv):
+    parser = argparse.ArgumentParser(description="Köprü raporunu eklenti listesine işler.")
+    parser.add_argument(
+        "--reset-streaks", action="store_true",
+        help="Bütün ölü sayaçlarını sıfırla (başlangıç testi öncesi herkes eşit başlasın).",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv=None) -> int:
+    args = parse_args([] if argv is None else argv)
+    plugins = load_base_plugins()
     if not isinstance(plugins, list) or not plugins:
         print("bridge health: eklenti listesi okunamadi")
         return 1
@@ -279,39 +332,50 @@ def main() -> int:
     if results_schema(RESULTS_PATH) < RESULTS_SCHEMA:
         results = reset_legacy_streaks(results)
         print("bridge health: eski olu sayilari sifirlandi (tek test birden fazla sayilmisti)")
+    if args.reset_streaks:
+        results = reset_legacy_streaks(results)
+        print("bridge health: butun olu sayaclari sifirlandi (baslangic testi)")
 
     health = load_json(HEALTH_PATH, None)
     if not isinstance(health, dict):
         health = {}
+    rejected = None
     if not (health.get("plugins") or []):
         print("bridge health: veri yok, kayitli sonuclar kullanildi")
     elif not is_fresh(health.get("generated_at")):
         print("bridge health: veri eski, kayitli sonuclar kullanildi")
     else:
-        results = update_results(results, health, plugins)
+        rejected = report_problem(health, plugins)
+        if rejected:
+            print(f"bridge health: {rejected}; rapor islenmedi, kayitli sonuclar kullanildi")
+        else:
+            results = update_results(results, health, plugins)
+    accepted = bool(health.get("plugins")) and rejected is None
 
     matched, removed, remaining = apply_results(results, plugins)
 
-    summary = {
-        "generated_at": health.get("generated_at"),
-        "source": health.get("source"),
-        "total": health.get("total"),
-        "done": health.get("done"),
-        "ok": health.get("ok"),
-        "empty": health.get("empty"),
-        "dead": health.get("dead"),
+    summary = {field: health.get(field) for field in SUMMARY_FIELDS}
+    summary.update({
         "matched": matched,
         "stored": len(results),
         "removed": removed,
         "removed_count": len(removed),
         "plugins": health.get("plugins") or [],
-    }
-    if not health.get("plugins"):
-        # Telefon sessizken son rapor bilgisi özet dosyasında korunur.
+    })
+    if not accepted:
+        # Telefon sessizken veya eksik rapor geldiğinde son kabul edilen rapor bilgisi korunur.
         previous = load_json(SUMMARY_PATH, {})
         if isinstance(previous, dict):
-            for field in ("generated_at", "source", "total", "done", "ok", "empty", "dead"):
+            for field in SUMMARY_FIELDS:
                 summary[field] = previous.get(field)
+            if rejected:
+                summary["plugins"] = previous.get("plugins") or []
+    if rejected:
+        summary["rejected_report"] = {
+            "generated_at": health.get("generated_at"),
+            "plugins": len(health.get("plugins") or []),
+            "reason": rejected,
+        }
     with publish_files({
         PLUGINS_PATH: json_bytes(remaining),
         LIVE_PLUGINS_PATH: json_bytes(select_live_plugins(remaining)),
@@ -325,11 +389,12 @@ def main() -> int:
     }):
         print(
             f"bridge health: {matched} eslesti, {len(removed)} cikarildi "
-            f"(ok={summary['ok']}, empty={summary['empty']}, dead={summary['dead']})"
+            f"(ok={summary['ok']}, partial={summary['partial']}, dead={summary['dead']})"
         )
-        sync_readme_bridge()
+        # Eksik rapor README'ye yansımasın: son kabul edilen özet gösterilir.
+        sync_readme_bridge(summary if rejected else None)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(sys.argv[1:]))

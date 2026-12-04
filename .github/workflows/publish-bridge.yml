@@ -1,0 +1,68 @@
+name: Publish bridge results
+
+# Telefon test sonucunu gönderdikten sonra bu işi başlatır ("yayınla").
+# Depo taraması yapmaz; yalnızca data/health.json raporunu listeye işleyip yayınlar.
+on:
+  workflow_dispatch:
+    inputs:
+      reset_streaks:
+        description: "Bütün ölü sayaçlarını sıfırla (başlangıç testi)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# Tam taramayla aynı grup: ikisi aynı anda dosya yazmaz, istekler sıraya girer.
+concurrency:
+  group: cloudstream-repo-scan
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Merge bridge health
+        env:
+          RESET_STREAKS: ${{ inputs.reset_streaks }}
+        run: |
+          if [ "$RESET_STREAKS" = "true" ]; then
+            python scanner/bridge_health.py --reset-streaks
+          else
+            python scanner/bridge_health.py
+          fi
+
+      - name: Commit bridge results
+        run: |
+          FILES="README.md plugins-x92.json data/live-plugins.json data/bridge-health.json data/bridge-results.json"
+          if git diff --quiet -- $FILES; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "csrepo-bot"
+          git config user.email "csrepo-bot@users.noreply.github.com"
+          git add $FILES
+          git commit -m "chore: publish bridge results"
+          for attempt in 1 2 3 4; do
+            if git pull --rebase --autostash origin main; then
+              if git push; then
+                exit 0
+              fi
+            else
+              git rebase --abort || true
+            fi
+            echo "push denemesi $attempt basarisiz, 10 sn sonra tekrar"
+            sleep 10
+          done
+          echo "push basarisiz"
+          exit 1
