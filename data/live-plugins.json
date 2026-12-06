@@ -2,7 +2,7 @@
   {
     "name": "0 WioSpor",
     "internalName": "WioSpor",
-    "version": 60,
+    "version": 59,
     "description": "WioSpor · Tek eklenti ile tüm spor sağlayıcıları, canlı skorlar ve kanallar.",
     "authors": [
       "Wiojelt"
@@ -18,10 +18,37 @@
     "fileSize": 846345,
     "fileHash": "sha256-afb6e7a03fa1b84809903eb81404051d2168b48c496c9a637e018f5cab641961",
     "apiVersion": 1,
-    "hash": "afb6e7a03fa1b84809903eb81404051d2168b48c496c9a637e018f5cab641961"
+    "hash": "fb6a4caa5b38bf5fede57b5a5cf60f8ff9ecf81aeede488d5094024ea8b6534e"
   },
   {
-    "url": "https://raw.githubusercontent.com/Wiojelt/WioSpor/builds/ArdaSpor.cs3?v=738265adf59b",
+    "name": "1 v10 Spor",
+    "internalName": "BirdirbirIPTV",
+    "version": 28,
+    "description": "v10 Spor / IPTV - 17 seÃ§ili canlÄ± liste, beIN, S Sport, Tivibu, tabii, Exxen, ulusal ve dÃ¼nya kanallarÄ±",
+    "authors": [
+      "Wiojelt"
+    ],
+    "repositoryUrl": "https://github.com/Wiojelt/WioSpor",
+    "url": "https://wiojelt-auth.hdf-worker.workers.dev/dl/spor/BirdirbirIPTV.cs3?v=a57408a2254d",
+    "iconUrl": "https://raw.githubusercontent.com/Wiojelt/TurkSpor/main/assets/logo.png",
+    "tvTypes": [
+      "Live"
+    ],
+    "language": "tr",
+    "status": 3,
+    "fileSize": 238394,
+    "fileHash": "sha256-a57408a2254d21cabdfa52c8c08b051d7b2745e1cc54397a3f936741addf1a58",
+    "apiVersion": 1,
+    "bridge": {
+      "status": "ok",
+      "links": 20,
+      "ms": 21404,
+      "checked_at": "2026-12-04T16:46:10Z",
+      "dead_streak": 0
+    }
+  },
+  {
+    "url": "https://wiojelt-auth.hdf-worker.workers.dev/dl/spor/ArdaSpor.cs3?v=2944961cee66",
     "status": 3,
     "version": 13,
     "name": "ArdaSpor",
@@ -30,7 +57,7 @@
       "Wiojelt"
     ],
     "description": "ğŸŸ¢ Kaynak: ArdaSpor Â· EmeÄŸi iÃ§in teÅŸekkÃ¼rler â™¥ Â· @wiojelt",
-    "fileSize": 182785,
+    "fileSize": 182830,
     "repositoryUrl": "https://github.com/Wiojelt/WioSpor",
     "language": "tr",
     "tvTypes": [
@@ -38,7 +65,14 @@
     ],
     "iconUrl": "https://raw.githubusercontent.com/Wiojelt/TurkSpor/main/assets/providers/ArdaSpor.png",
     "apiVersion": 1,
-    "fileHash": "sha256-738265adf59ba367edad4e246d5749258181c65fb0719fbdf74eaed278395855"
+    "fileHash": "sha256-2944961cee6655da0dacfd17feb7dd52a0739e5fcba1367c03766bae0a1843de",
+    "bridge": {
+      "status": "ok",
+      "links": 1,
+      "ms": 8860,
+      "checked_at": "2026-12-04T16:43:17Z",
+      "dead_streak": 0
+    }
   },
   {
     "name": "AtomSpor",
@@ -49,16 +83,23 @@
       "Wiojelt"
     ],
     "repositoryUrl": "https://github.com/Wiojelt/WioSpor",
-    "url": "https://raw.githubusercontent.com/Wiojelt/WioSpor/builds/AtomSpor.cs3?v=642ab5ad6fe4",
+    "url": "https://wiojelt-auth.hdf-worker.workers.dev/dl/spor/AtomSpor.cs3?v=bd733112e552",
     "iconUrl": "https://raw.githubusercontent.com/Wiojelt/TurkSpor/main/assets/providers/AtomSpor.png",
     "tvTypes": [
       "Live"
     ],
     "language": "tr",
     "status": 3,
-    "fileSize": 158640,
-    "fileHash": "sha256-642ab5ad6fe4d43b3d770967b0add342a22d62aabf6186dbd213fd37d467be78",
-    "apiVersion": 1
+    "fileSize": 158179,
+    "fileHash": "sha256-bd733112e5527ee491ce087b139624711e7e575f504233d91a41f2a6be1a8a26",
+    "apiVersion": 1,
+    "bridge": {
+      "status": "ok",
+      "links": 1,
+      "ms": 4564,
+      "checked_at": "2026-12-04T16:44:05Z",
+      "dead_streak": 0
+    }
   },
   {
     "url": "https://raw.githubusercontent.com/dr-octagon/Cloudstream-BronzeCloud/builds/BCSports_v49.cs3",
@@ -83,32 +124,6 @@
       "links": 9,
       "ms": 7397,
       "checked_at": "2026-12-04T16:44:10Z",
-      "dead_streak": 0
-    }
-  },
-  {
-    "url": "https://raw.githubusercontent.com/MrKonce/ozel-cs-repom/main/builds/TurkSpor_BirdirbirIPTV_v28.cs3",
-    "status": 3,
-    "version": 28,
-    "name": "BirdirbirIPTV",
-    "internalName": "BirdirbirIPTV",
-    "authors": [
-      "Wiojelt"
-    ],
-    "description": "v10 IPTV: yerel ve dünya canlı kanalları, seçili 17 listeyle güncellenmiş yayın alternatifleri.",
-    "fileSize": 238394,
-    "repositoryUrl": "https://github.com/Wiojelt/TurkSpor",
-    "language": "tr",
-    "tvTypes": [
-      "Live"
-    ],
-    "apiVersion": 1,
-    "fileHash": "sha256-a57408a2254d21cabdfa52c8c08b051d7b2745e1cc54397a3f936741addf1a58",
-    "bridge": {
-      "status": "ok",
-      "links": 20,
-      "ms": 21404,
-      "checked_at": "2026-12-04T16:46:10Z",
       "dead_streak": 0
     }
   },
@@ -223,26 +238,6 @@
     }
   },
   {
-    "url": "https://raw.githubusercontent.com/Wiojelt/WioSpor/builds/JestYayin.cs3?v=1e3453b1cf10",
-    "status": 3,
-    "version": 4,
-    "name": "JestYayin",
-    "internalName": "JestYayin",
-    "authors": [
-      "Wiojelt"
-    ],
-    "description": "JestYayin canlÄ± maÃ§lar ve spor kanallarÄ±",
-    "fileSize": 235476,
-    "repositoryUrl": "https://github.com/Wiojelt/WioSpor",
-    "language": "tr",
-    "tvTypes": [
-      "Live"
-    ],
-    "iconUrl": "https://www.jestyayin970.com/logo.png",
-    "apiVersion": 1,
-    "fileHash": "sha256-1e3453b1cf1079217f3273649bd2322937ce48cbb6314c15a8547f21c30bd230"
-  },
-  {
     "iconUrl": "https://www.google.com/s2/favicons?domain=kanal7.com&sz=%size%",
     "fileHash": "sha256-55cab939b0172835ae82d12971d68928af48efa336717e6169913db5e0ebe2d8",
     "apiVersion": 1,
@@ -351,7 +346,7 @@
     }
   },
   {
-    "url": "https://raw.githubusercontent.com/Wiojelt/WioSpor/builds/MahsunSports.cs3?v=35ef30788651",
+    "url": "https://wiojelt-auth.hdf-worker.workers.dev/dl/spor/MahsunSports.cs3?v=25e1f1d1f863",
     "status": 3,
     "version": 10,
     "name": "MahsunSports",
@@ -360,7 +355,7 @@
       "Wiojelt"
     ],
     "description": "ğŸŸ¢ Kaynak: MahsunSports Â· EmeÄŸi iÃ§in teÅŸekkÃ¼rler â™¥ Â· @wiojelt",
-    "fileSize": 178902,
+    "fileSize": 178888,
     "repositoryUrl": "https://github.com/Wiojelt/WioSpor",
     "language": "tr",
     "tvTypes": [
@@ -368,7 +363,14 @@
     ],
     "iconUrl": "https://raw.githubusercontent.com/Wiojelt/TurkSpor/main/assets/providers/MahsunSports.jpg",
     "apiVersion": 1,
-    "fileHash": "sha256-35ef30788651fcd5964d84c2848efa87001d03b4d0d0004857d9128753657a2f"
+    "fileHash": "sha256-25e1f1d1f863015e5c530db2be18148158281e4663e845bc46eea7be0306ded6",
+    "bridge": {
+      "status": "ok",
+      "links": 3,
+      "ms": 18912,
+      "checked_at": "2026-12-04T17:09:31Z",
+      "dead_streak": 0
+    }
   },
   {
     "iconUrl": "https://raw.githubusercontent.com/lepotane/MRC-builds/builds/icon.png",
@@ -506,7 +508,7 @@
     ],
     "iconUrl": "https://rectv.org.tr/wp-content/uploads/2024/11/rectv-modified.webp",
     "apiVersion": 1,
-    "fileHash": "sha256-c6269f00088c0846aa53905f4b6fadbe39901cb56dfb66bfd558848b0d4a9af7"
+    "fileHash": "sha256-33449d6bcea9ef8e625cad9c406eb18417e573e4ead2ee63c277cc34774ea8c9"
   },
   {
     "iconUrl": "https://rectv.org.tr/wp-content/uploads/2024/11/rectv-modified.webp",
@@ -536,26 +538,6 @@
       "checked_at": "2026-12-04T17:15:46Z",
       "dead_streak": 0
     }
-  },
-  {
-    "url": "https://raw.githubusercontent.com/Wiojelt/WioSpor/builds/SelcukSports.cs3?v=f859fc93b9ad",
-    "status": 3,
-    "version": 13,
-    "name": "SelcukSports",
-    "internalName": "SelcukSports",
-    "authors": [
-      "Wiojelt"
-    ],
-    "description": "ğŸŸ¢ Kaynak: SelÃ§ukSports Â· EmeÄŸi iÃ§in teÅŸekkÃ¼rler â™¥ Â· @wiojelt",
-    "fileSize": 174404,
-    "repositoryUrl": "https://github.com/Wiojelt/WioSpor",
-    "language": "tr",
-    "tvTypes": [
-      "Live"
-    ],
-    "iconUrl": "https://raw.githubusercontent.com/Wiojelt/TurkSpor/main/assets/providers/SelcukSports.png",
-    "apiVersion": 1,
-    "fileHash": "sha256-f859fc93b9ad7d4bc25698dd15415dc7483a3cb69fbbe6b8a242ac550b099b47"
   },
   {
     "iconUrl": "https://cdn.jsdelivr.net/gh/Wiojelt/TurkSpor@main/assets/logo.png",
@@ -664,26 +646,6 @@
       "checked_at": "2026-12-04T17:21:42Z",
       "dead_streak": 0
     }
-  },
-  {
-    "url": "https://raw.githubusercontent.com/Wiojelt/WioSpor/builds/Taraftarium24.cs3?v=9361d8ab2950",
-    "status": 3,
-    "version": 15,
-    "name": "Taraftarium24",
-    "internalName": "Taraftarium24",
-    "authors": [
-      "Wiojelt"
-    ],
-    "description": "ğŸ”´ Kaynak: Taraftarium24 Â· EmeÄŸi iÃ§in teÅŸekkÃ¼rler â™¥ Â· @wiojelt",
-    "fileSize": 175642,
-    "repositoryUrl": "https://github.com/Wiojelt/WioSpor",
-    "language": "tr",
-    "tvTypes": [
-      "Live"
-    ],
-    "iconUrl": "https://raw.githubusercontent.com/Wiojelt/TurkSpor/main/assets/providers/Taraftarium24.png",
-    "apiVersion": 1,
-    "fileHash": "sha256-9361d8ab295064ae8ec98ee7e2ad17fe209a6ba62651bbe6a61f4efc45f31b4f"
   },
   {
     "url": "https://raw.githubusercontent.com/hrtestingx/hrcsrepofull/builds/Teve2.cs3",
