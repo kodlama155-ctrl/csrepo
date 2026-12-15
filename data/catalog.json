@@ -1,7 +1,7 @@
 {
   "name": "EmirTV — Depoları Seç",
   "description": "Hepsi Bir Arada deposunu veya istediğiniz Türkçe CloudStream depolarını tek tek seçebilirsiniz.",
-  "generated_at": "2026-12-14T23:05:20Z",
+  "generated_at": "2026-12-15T05:05:37Z",
   "sections": [
     {
       "id": "all",
@@ -14,8 +14,8 @@
           "description": "Aktif Türkçe CloudStream eklentilerinin otomatik doğrulanan ve tekilleştirilen birleşik deposu.",
           "repo_url": "https://raw.githubusercontent.com/kodlama155-ctrl/csrepo/main/repo-x92.json",
           "install_url": "cloudstreamrepo://raw.githubusercontent.com/kodlama155-ctrl/csrepo/main/repo-x92.json",
-          "plugin_count": 399,
-          "source_repository_count": 91,
+          "plugin_count": 405,
+          "source_repository_count": 93,
           "status": "active",
           "recommended": true
         }
@@ -25,6 +25,52 @@
       "id": "individual",
       "title": "Tek Tek Depolar",
       "items": [
+        {
+          "id": "F0Rextasy/bigbullapp-cs",
+          "type": "repository",
+          "name": "BigBullApp",
+          "description": "Cloudstream için Türkçe film, dizi, anime, çizgi film ve canlı TV eklentileri",
+          "icon_url": "https://bigbullapp.github.io/assets/logo.png",
+          "repository": "F0Rextasy/bigbullapp-cs",
+          "repository_url": "https://github.com/F0Rextasy/bigbullapp-cs",
+          "repo_url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/repo.json",
+          "install_url": "cloudstreamrepo://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/repo.json",
+          "plugin_count": 139,
+          "repo_score": 94.8,
+          "repo_score_details": {
+            "score": 94.8,
+            "components": {
+              "declared_health": 30.0,
+              "freshness": 25.0,
+              "originality": 15.0,
+              "github_popularity": 9.8,
+              "coverage": 10.0,
+              "turkish_focus": 5.0
+            },
+            "metrics": {
+              "declared_down_count": 0,
+              "plugin_count": 139,
+              "freshness_days": 0.0,
+              "github_stars": 39,
+              "github_forks": 3,
+              "fork": false,
+              "self_contained": true
+            }
+          },
+          "github_stars": 39,
+          "github_forks": 3,
+          "last_plugins_update": "2026-12-15T03:07:49Z",
+          "short_addresses": [
+            "!TIP",
+            "!bigbull"
+          ],
+          "fork": false,
+          "parent": null,
+          "self_contained": true,
+          "trusted_seed": false,
+          "turkish_score": 215,
+          "status": "active"
+        },
         {
           "id": "Wiojelt/TurkSinema",
           "type": "repository",
@@ -50,7 +96,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 118,
-              "freshness_days": 0.1,
+              "freshness_days": 0.4,
               "github_stars": 40,
               "github_forks": 4,
               "fork": false,
@@ -68,52 +114,6 @@
           "self_contained": true,
           "trusted_seed": true,
           "turkish_score": 380,
-          "status": "active"
-        },
-        {
-          "id": "F0Rextasy/bigbullapp-cs",
-          "type": "repository",
-          "name": "BigBullApp",
-          "description": "Cloudstream için Türkçe film, dizi, anime, çizgi film ve canlı TV eklentileri",
-          "icon_url": "https://bigbullapp.github.io/assets/logo.png",
-          "repository": "F0Rextasy/bigbullapp-cs",
-          "repository_url": "https://github.com/F0Rextasy/bigbullapp-cs",
-          "repo_url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/repo.json",
-          "install_url": "cloudstreamrepo://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/repo.json",
-          "plugin_count": 139,
-          "repo_score": 94.7,
-          "repo_score_details": {
-            "score": 94.7,
-            "components": {
-              "declared_health": 30.0,
-              "freshness": 25.0,
-              "originality": 15.0,
-              "github_popularity": 9.7,
-              "coverage": 10.0,
-              "turkish_focus": 5.0
-            },
-            "metrics": {
-              "declared_down_count": 0,
-              "plugin_count": 139,
-              "freshness_days": 0.0,
-              "github_stars": 38,
-              "github_forks": 3,
-              "fork": false,
-              "self_contained": true
-            }
-          },
-          "github_stars": 38,
-          "github_forks": 3,
-          "last_plugins_update": "2026-12-14T19:02:52Z",
-          "short_addresses": [
-            "!TIP",
-            "!bigbull"
-          ],
-          "fork": false,
-          "parent": null,
-          "self_contained": true,
-          "trusted_seed": false,
-          "turkish_score": 215,
           "status": "active"
         },
         {
@@ -141,7 +141,7 @@
             "metrics": {
               "declared_down_count": 1,
               "plugin_count": 46,
-              "freshness_days": 0.1,
+              "freshness_days": 0.4,
               "github_stars": 34,
               "github_forks": 1,
               "fork": false,
@@ -186,7 +186,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 43,
-              "freshness_days": 0.1,
+              "freshness_days": 0.4,
               "github_stars": 15,
               "github_forks": 0,
               "fork": false,
@@ -231,7 +231,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 37,
-              "freshness_days": 2.1,
+              "freshness_days": 2.3,
               "github_stars": 49,
               "github_forks": 13,
               "fork": true,
@@ -274,7 +274,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 29,
-              "freshness_days": 0.1,
+              "freshness_days": 0.4,
               "github_stars": 29,
               "github_forks": 1,
               "fork": false,
@@ -319,7 +319,7 @@
             "metrics": {
               "declared_down_count": 2,
               "plugin_count": 48,
-              "freshness_days": 3.3,
+              "freshness_days": 3.6,
               "github_stars": 4,
               "github_forks": 2,
               "fork": false,
@@ -337,6 +337,49 @@
           "self_contained": true,
           "trusted_seed": false,
           "turkish_score": 150,
+          "status": "active"
+        },
+        {
+          "id": "BLaCKSNaKe-ops/blacksnake-cloudstream",
+          "type": "repository",
+          "name": "BLaCKSNaKe Türkçe",
+          "description": "Türkçe dizi, film, anime, belgesel ve canlı yayın eklenti kataloğu",
+          "icon_url": null,
+          "repository": "BLaCKSNaKe-ops/blacksnake-cloudstream",
+          "repository_url": "https://github.com/BLaCKSNaKe-ops/blacksnake-cloudstream",
+          "repo_url": "https://raw.githubusercontent.com/BLaCKSNaKe-ops/blacksnake-cloudstream/main/repo.json",
+          "install_url": "cloudstreamrepo://raw.githubusercontent.com/BLaCKSNaKe-ops/blacksnake-cloudstream/main/repo.json",
+          "plugin_count": 329,
+          "repo_score": 86.5,
+          "repo_score_details": {
+            "score": 86.5,
+            "components": {
+              "declared_health": 30.0,
+              "freshness": 25.0,
+              "originality": 15.0,
+              "github_popularity": 1.5,
+              "coverage": 10.0,
+              "turkish_focus": 5.0
+            },
+            "metrics": {
+              "declared_down_count": 0,
+              "plugin_count": 329,
+              "freshness_days": 0.1,
+              "github_stars": 1,
+              "github_forks": 0,
+              "fork": false,
+              "self_contained": true
+            }
+          },
+          "github_stars": 1,
+          "github_forks": 0,
+          "last_plugins_update": "2026-12-15T01:55:34Z",
+          "short_addresses": [],
+          "fork": false,
+          "parent": null,
+          "self_contained": true,
+          "trusted_seed": false,
+          "turkish_score": 220,
           "status": "active"
         },
         {
@@ -364,7 +407,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 37,
-              "freshness_days": 0.9,
+              "freshness_days": 1.2,
               "github_stars": 7,
               "github_forks": 0,
               "fork": false,
@@ -407,7 +450,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 43,
-              "freshness_days": 1.8,
+              "freshness_days": 2.0,
               "github_stars": 2,
               "github_forks": 0,
               "fork": false,
@@ -450,7 +493,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 25,
-              "freshness_days": 4.2,
+              "freshness_days": 4.4,
               "github_stars": 8,
               "github_forks": 2,
               "fork": false,
@@ -466,49 +509,6 @@
           "self_contained": true,
           "trusted_seed": true,
           "turkish_score": 337,
-          "status": "active"
-        },
-        {
-          "id": "BLaCKSNaKe-ops/blacksnake-cloudstream",
-          "type": "repository",
-          "name": "BLaCKSNaKe Türkçe",
-          "description": "Türkçe dizi, film, anime, belgesel ve canlı yayın eklenti kataloğu",
-          "icon_url": null,
-          "repository": "BLaCKSNaKe-ops/blacksnake-cloudstream",
-          "repository_url": "https://github.com/BLaCKSNaKe-ops/blacksnake-cloudstream",
-          "repo_url": "https://raw.githubusercontent.com/BLaCKSNaKe-ops/blacksnake-cloudstream/main/repo.json",
-          "install_url": "cloudstreamrepo://raw.githubusercontent.com/BLaCKSNaKe-ops/blacksnake-cloudstream/main/repo.json",
-          "plugin_count": 329,
-          "repo_score": 85.0,
-          "repo_score_details": {
-            "score": 85.0,
-            "components": {
-              "declared_health": 30.0,
-              "freshness": 25.0,
-              "originality": 15.0,
-              "github_popularity": 0.0,
-              "coverage": 10.0,
-              "turkish_focus": 5.0
-            },
-            "metrics": {
-              "declared_down_count": 0,
-              "plugin_count": 329,
-              "freshness_days": 0.1,
-              "github_stars": 0,
-              "github_forks": 0,
-              "fork": false,
-              "self_contained": true
-            }
-          },
-          "github_stars": 0,
-          "github_forks": 0,
-          "last_plugins_update": "2026-12-14T19:39:03Z",
-          "short_addresses": [],
-          "fork": false,
-          "parent": null,
-          "self_contained": true,
-          "trusted_seed": false,
-          "turkish_score": 220,
           "status": "active"
         },
         {
@@ -536,7 +536,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 111,
-              "freshness_days": 0.5,
+              "freshness_days": 0.7,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -564,7 +564,7 @@
           "repository_url": "https://github.com/Bymesut1/Kartaloglu-cs",
           "repo_url": "https://raw.githubusercontent.com/Bymesut1/Kartaloglu-cs/main/repo.json",
           "install_url": "cloudstreamrepo://raw.githubusercontent.com/Bymesut1/Kartaloglu-cs/main/repo.json",
-          "plugin_count": 50,
+          "plugin_count": 52,
           "repo_score": 85.0,
           "repo_score_details": {
             "score": 85.0,
@@ -578,8 +578,8 @@
             },
             "metrics": {
               "declared_down_count": 0,
-              "plugin_count": 50,
-              "freshness_days": 0.0,
+              "plugin_count": 52,
+              "freshness_days": 0.2,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -588,7 +588,7 @@
           },
           "github_stars": 0,
           "github_forks": 0,
-          "last_plugins_update": "2026-12-14T22:42:33Z",
+          "last_plugins_update": "2026-12-15T01:06:42Z",
           "short_addresses": [],
           "fork": false,
           "parent": null,
@@ -622,7 +622,7 @@
             "metrics": {
               "declared_down_count": 11,
               "plugin_count": 73,
-              "freshness_days": 25.0,
+              "freshness_days": 25.3,
               "github_stars": 18,
               "github_forks": 1,
               "fork": false,
@@ -668,7 +668,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 31,
-              "freshness_days": 9.0,
+              "freshness_days": 9.3,
               "github_stars": 8,
               "github_forks": 1,
               "fork": false,
@@ -711,7 +711,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 18,
-              "freshness_days": 0.4,
+              "freshness_days": 0.0,
               "github_stars": 4,
               "github_forks": 0,
               "fork": false,
@@ -754,7 +754,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 1,
-              "freshness_days": 0.6,
+              "freshness_days": 0.0,
               "github_stars": 20,
               "github_forks": 0,
               "fork": false,
@@ -799,7 +799,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 18,
-              "freshness_days": 2.4,
+              "freshness_days": 2.7,
               "github_stars": 3,
               "github_forks": 0,
               "fork": false,
@@ -842,7 +842,7 @@
             "metrics": {
               "declared_down_count": 12,
               "plugin_count": 94,
-              "freshness_days": 4.3,
+              "freshness_days": 4.5,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -885,7 +885,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 10,
-              "freshness_days": 5.1,
+              "freshness_days": 5.4,
               "github_stars": 4,
               "github_forks": 0,
               "fork": false,
@@ -928,7 +928,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 19,
-              "freshness_days": 0.1,
+              "freshness_days": 0.3,
               "github_stars": 1,
               "github_forks": 0,
               "fork": false,
@@ -971,7 +971,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 20,
-              "freshness_days": 23.1,
+              "freshness_days": 23.4,
               "github_stars": 5,
               "github_forks": 0,
               "fork": false,
@@ -1014,7 +1014,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 66,
-              "freshness_days": 44.6,
+              "freshness_days": 44.9,
               "github_stars": 3,
               "github_forks": 0,
               "fork": false,
@@ -1057,7 +1057,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 8,
-              "freshness_days": 2.0,
+              "freshness_days": 2.3,
               "github_stars": 2,
               "github_forks": 0,
               "fork": false,
@@ -1106,7 +1106,7 @@
             "metrics": {
               "declared_down_count": 1,
               "plugin_count": 26,
-              "freshness_days": 0.0,
+              "freshness_days": 0.3,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -1149,7 +1149,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 27,
-              "freshness_days": 8.6,
+              "freshness_days": 8.9,
               "github_stars": 1,
               "github_forks": 0,
               "fork": false,
@@ -1165,6 +1165,49 @@
           "self_contained": true,
           "trusted_seed": false,
           "turkish_score": 206,
+          "status": "active"
+        },
+        {
+          "id": "salihakln04/pevek-eklentileri",
+          "type": "repository",
+          "name": "Pêvek Eklentilerim",
+          "description": "Pêvek ile üretilmiş CloudStream ve Nuvio eklentileri",
+          "icon_url": null,
+          "repository": "salihakln04/pevek-eklentileri",
+          "repository_url": "https://github.com/salihakln04/pevek-eklentileri",
+          "repo_url": "https://raw.githubusercontent.com/salihakln04/pevek-eklentileri/builds/repo.json",
+          "install_url": "cloudstreamrepo://raw.githubusercontent.com/salihakln04/pevek-eklentileri/builds/repo.json",
+          "plugin_count": 10,
+          "repo_score": 78.5,
+          "repo_score_details": {
+            "score": 78.5,
+            "components": {
+              "declared_health": 30.0,
+              "freshness": 25.0,
+              "originality": 15.0,
+              "github_popularity": 1.5,
+              "coverage": 2.0,
+              "turkish_focus": 5.0
+            },
+            "metrics": {
+              "declared_down_count": 0,
+              "plugin_count": 10,
+              "freshness_days": 0.2,
+              "github_stars": 1,
+              "github_forks": 0,
+              "fork": false,
+              "self_contained": true
+            }
+          },
+          "github_stars": 1,
+          "github_forks": 0,
+          "last_plugins_update": "2026-12-15T00:06:07Z",
+          "short_addresses": [],
+          "fork": false,
+          "parent": null,
+          "self_contained": true,
+          "trusted_seed": false,
+          "turkish_score": 125,
           "status": "active"
         },
         {
@@ -1192,7 +1235,7 @@
             "metrics": {
               "declared_down_count": 2,
               "plugin_count": 52,
-              "freshness_days": 38.9,
+              "freshness_days": 39.2,
               "github_stars": 2,
               "github_forks": 0,
               "fork": false,
@@ -1235,7 +1278,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 1,
-              "freshness_days": 0.1,
+              "freshness_days": 0.3,
               "github_stars": 2,
               "github_forks": 0,
               "fork": false,
@@ -1278,7 +1321,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 7,
-              "freshness_days": 14.4,
+              "freshness_days": 14.6,
               "github_stars": 8,
               "github_forks": 0,
               "fork": false,
@@ -1294,6 +1337,49 @@
           "self_contained": true,
           "trusted_seed": false,
           "turkish_score": 111,
+          "status": "active"
+        },
+        {
+          "id": "sevgisizufuk/pevek-eklentileri",
+          "type": "repository",
+          "name": "Pêvek Eklentilerim",
+          "description": "Pêvek ile üretilmiş CloudStream ve Nuvio eklentileri",
+          "icon_url": null,
+          "repository": "sevgisizufuk/pevek-eklentileri",
+          "repository_url": "https://github.com/sevgisizufuk/pevek-eklentileri",
+          "repo_url": "https://raw.githubusercontent.com/sevgisizufuk/pevek-eklentileri/builds/repo.json",
+          "install_url": "cloudstreamrepo://raw.githubusercontent.com/sevgisizufuk/pevek-eklentileri/builds/repo.json",
+          "plugin_count": 4,
+          "repo_score": 77.3,
+          "repo_score_details": {
+            "score": 77.3,
+            "components": {
+              "declared_health": 30.0,
+              "freshness": 25.0,
+              "originality": 15.0,
+              "github_popularity": 1.5,
+              "coverage": 0.8,
+              "turkish_focus": 5.0
+            },
+            "metrics": {
+              "declared_down_count": 0,
+              "plugin_count": 4,
+              "freshness_days": 0.2,
+              "github_stars": 1,
+              "github_forks": 0,
+              "fork": false,
+              "self_contained": true
+            }
+          },
+          "github_stars": 1,
+          "github_forks": 0,
+          "last_plugins_update": "2026-12-14T23:37:35Z",
+          "short_addresses": [],
+          "fork": false,
+          "parent": null,
+          "self_contained": true,
+          "trusted_seed": false,
+          "turkish_score": 99,
           "status": "active"
         },
         {
@@ -1321,7 +1407,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 7,
-              "freshness_days": 15.5,
+              "freshness_days": 15.7,
               "github_stars": 4,
               "github_forks": 0,
               "fork": false,
@@ -1364,7 +1450,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 22,
-              "freshness_days": 1.4,
+              "freshness_days": 1.7,
               "github_stars": 2,
               "github_forks": 0,
               "fork": false,
@@ -1407,7 +1493,7 @@
             "metrics": {
               "declared_down_count": 2,
               "plugin_count": 52,
-              "freshness_days": 80.1,
+              "freshness_days": 80.3,
               "github_stars": 0,
               "github_forks": 1,
               "fork": false,
@@ -1423,6 +1509,49 @@
           "self_contained": true,
           "trusted_seed": false,
           "turkish_score": 210,
+          "status": "active"
+        },
+        {
+          "id": "SamulVanunu/pevek-eklentileri",
+          "type": "repository",
+          "name": "Pêvek Eklentilerim",
+          "description": "Pêvek ile üretilmiş CloudStream ve Nuvio eklentileri",
+          "icon_url": null,
+          "repository": "SamulVanunu/pevek-eklentileri",
+          "repository_url": "https://github.com/SamulVanunu/pevek-eklentileri",
+          "repo_url": "https://raw.githubusercontent.com/SamulVanunu/pevek-eklentileri/builds/repo.json",
+          "install_url": "cloudstreamrepo://raw.githubusercontent.com/SamulVanunu/pevek-eklentileri/builds/repo.json",
+          "plugin_count": 1,
+          "repo_score": 76.7,
+          "repo_score_details": {
+            "score": 76.7,
+            "components": {
+              "declared_health": 30.0,
+              "freshness": 25.0,
+              "originality": 15.0,
+              "github_popularity": 1.5,
+              "coverage": 0.2,
+              "turkish_focus": 5.0
+            },
+            "metrics": {
+              "declared_down_count": 0,
+              "plugin_count": 1,
+              "freshness_days": 0.3,
+              "github_stars": 1,
+              "github_forks": 0,
+              "fork": false,
+              "self_contained": true
+            }
+          },
+          "github_stars": 1,
+          "github_forks": 0,
+          "last_plugins_update": "2026-12-14T22:37:08Z",
+          "short_addresses": [],
+          "fork": false,
+          "parent": null,
+          "self_contained": true,
+          "trusted_seed": false,
+          "turkish_score": 91,
           "status": "active"
         },
         {
@@ -1450,7 +1579,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 11,
-              "freshness_days": 17.0,
+              "freshness_days": 17.3,
               "github_stars": 2,
               "github_forks": 0,
               "fork": false,
@@ -1493,7 +1622,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 228,
-              "freshness_days": 55.7,
+              "freshness_days": 55.9,
               "github_stars": 2,
               "github_forks": 0,
               "fork": false,
@@ -1536,7 +1665,7 @@
             "metrics": {
               "declared_down_count": 2,
               "plugin_count": 13,
-              "freshness_days": 14.0,
+              "freshness_days": 14.3,
               "github_stars": 17,
               "github_forks": 0,
               "fork": false,
@@ -1554,6 +1683,49 @@
           "self_contained": true,
           "trusted_seed": false,
           "turkish_score": 183,
+          "status": "active"
+        },
+        {
+          "id": "gugulimonta/pevek-eklentileri",
+          "type": "repository",
+          "name": "Pêvek Eklentilerim",
+          "description": "Pêvek ile üretilmiş CloudStream ve Nuvio eklentileri",
+          "icon_url": null,
+          "repository": "gugulimonta/pevek-eklentileri",
+          "repository_url": "https://github.com/gugulimonta/pevek-eklentileri",
+          "repo_url": "https://raw.githubusercontent.com/gugulimonta/pevek-eklentileri/builds/repo.json",
+          "install_url": "cloudstreamrepo://raw.githubusercontent.com/gugulimonta/pevek-eklentileri/builds/repo.json",
+          "plugin_count": 6,
+          "repo_score": 76.2,
+          "repo_score_details": {
+            "score": 76.2,
+            "components": {
+              "declared_health": 30.0,
+              "freshness": 25.0,
+              "originality": 15.0,
+              "github_popularity": 0.0,
+              "coverage": 1.2,
+              "turkish_focus": 5.0
+            },
+            "metrics": {
+              "declared_down_count": 0,
+              "plugin_count": 6,
+              "freshness_days": 0.1,
+              "github_stars": 0,
+              "github_forks": 0,
+              "fork": false,
+              "self_contained": true
+            }
+          },
+          "github_stars": 0,
+          "github_forks": 0,
+          "last_plugins_update": "2026-12-15T03:18:14Z",
+          "short_addresses": [],
+          "fork": false,
+          "parent": null,
+          "self_contained": true,
+          "trusted_seed": false,
+          "turkish_score": 106,
           "status": "active"
         },
         {
@@ -1581,7 +1753,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 5,
-              "freshness_days": 0.1,
+              "freshness_days": 0.3,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -1624,7 +1796,7 @@
             "metrics": {
               "declared_down_count": 3,
               "plugin_count": 97,
-              "freshness_days": 73.3,
+              "freshness_days": 73.6,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -1667,7 +1839,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 9,
-              "freshness_days": 39.4,
+              "freshness_days": 39.6,
               "github_stars": 15,
               "github_forks": 1,
               "fork": false,
@@ -1712,7 +1884,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 2,
-              "freshness_days": 4.3,
+              "freshness_days": 4.5,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -1755,7 +1927,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 1,
-              "freshness_days": 0.8,
+              "freshness_days": 0.2,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -1798,7 +1970,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 1,
-              "freshness_days": 1.6,
+              "freshness_days": 0.1,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -1814,92 +1986,6 @@
           "self_contained": true,
           "trusted_seed": false,
           "turkish_score": 96,
-          "status": "active"
-        },
-        {
-          "id": "SamulVanunu/pevek-eklentileri",
-          "type": "repository",
-          "name": "Pêvek Eklentilerim",
-          "description": "Pêvek ile üretilmiş CloudStream ve Nuvio eklentileri",
-          "icon_url": null,
-          "repository": "SamulVanunu/pevek-eklentileri",
-          "repository_url": "https://github.com/SamulVanunu/pevek-eklentileri",
-          "repo_url": "https://raw.githubusercontent.com/SamulVanunu/pevek-eklentileri/builds/repo.json",
-          "install_url": "cloudstreamrepo://raw.githubusercontent.com/SamulVanunu/pevek-eklentileri/builds/repo.json",
-          "plugin_count": 1,
-          "repo_score": 75.2,
-          "repo_score_details": {
-            "score": 75.2,
-            "components": {
-              "declared_health": 30.0,
-              "freshness": 25.0,
-              "originality": 15.0,
-              "github_popularity": 0.0,
-              "coverage": 0.2,
-              "turkish_focus": 5.0
-            },
-            "metrics": {
-              "declared_down_count": 0,
-              "plugin_count": 1,
-              "freshness_days": 0.0,
-              "github_stars": 0,
-              "github_forks": 0,
-              "fork": false,
-              "self_contained": true
-            }
-          },
-          "github_stars": 0,
-          "github_forks": 0,
-          "last_plugins_update": "2026-12-14T22:37:08Z",
-          "short_addresses": [],
-          "fork": false,
-          "parent": null,
-          "self_contained": true,
-          "trusted_seed": false,
-          "turkish_score": 91,
-          "status": "active"
-        },
-        {
-          "id": "sevgisizufuk/pevek-eklentileri",
-          "type": "repository",
-          "name": "Pêvek Eklentilerim",
-          "description": "Pêvek ile üretilmiş CloudStream ve Nuvio eklentileri",
-          "icon_url": null,
-          "repository": "sevgisizufuk/pevek-eklentileri",
-          "repository_url": "https://github.com/sevgisizufuk/pevek-eklentileri",
-          "repo_url": "https://raw.githubusercontent.com/sevgisizufuk/pevek-eklentileri/builds/repo.json",
-          "install_url": "cloudstreamrepo://raw.githubusercontent.com/sevgisizufuk/pevek-eklentileri/builds/repo.json",
-          "plugin_count": 1,
-          "repo_score": 75.2,
-          "repo_score_details": {
-            "score": 75.2,
-            "components": {
-              "declared_health": 30.0,
-              "freshness": 25.0,
-              "originality": 15.0,
-              "github_popularity": 0.0,
-              "coverage": 0.2,
-              "turkish_focus": 5.0
-            },
-            "metrics": {
-              "declared_down_count": 0,
-              "plugin_count": 1,
-              "freshness_days": 0.0,
-              "github_stars": 0,
-              "github_forks": 0,
-              "fork": false,
-              "self_contained": true
-            }
-          },
-          "github_stars": 0,
-          "github_forks": 0,
-          "last_plugins_update": "2026-12-14T22:49:16Z",
-          "short_addresses": [],
-          "fork": false,
-          "parent": null,
-          "self_contained": true,
-          "trusted_seed": false,
-          "turkish_score": 91,
           "status": "active"
         },
         {
@@ -1927,7 +2013,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 1,
-              "freshness_days": 0.2,
+              "freshness_days": 0.4,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -1970,7 +2056,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 7,
-              "freshness_days": 8.4,
+              "freshness_days": 8.7,
               "github_stars": 1,
               "github_forks": 0,
               "fork": false,
@@ -2013,7 +2099,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 118,
-              "freshness_days": 0.1,
+              "freshness_days": 0.4,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -2058,7 +2144,7 @@
             "metrics": {
               "declared_down_count": 1,
               "plugin_count": 41,
-              "freshness_days": 35.1,
+              "freshness_days": 35.4,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -2101,7 +2187,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 14,
-              "freshness_days": 12.3,
+              "freshness_days": 12.5,
               "github_stars": 2,
               "github_forks": 0,
               "fork": false,
@@ -2144,7 +2230,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 7,
-              "freshness_days": 25.3,
+              "freshness_days": 25.5,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -2187,7 +2273,7 @@
             "metrics": {
               "declared_down_count": 1,
               "plugin_count": 46,
-              "freshness_days": 0.1,
+              "freshness_days": 0.4,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -2232,7 +2318,7 @@
             "metrics": {
               "declared_down_count": 7,
               "plugin_count": 64,
-              "freshness_days": 0.3,
+              "freshness_days": 0.0,
               "github_stars": 1,
               "github_forks": 0,
               "fork": false,
@@ -2275,7 +2361,7 @@
             "metrics": {
               "declared_down_count": 2,
               "plugin_count": 61,
-              "freshness_days": 105.9,
+              "freshness_days": 106.1,
               "github_stars": 1,
               "github_forks": 0,
               "fork": false,
@@ -2318,7 +2404,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 1,
-              "freshness_days": 8.1,
+              "freshness_days": 8.4,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -2361,7 +2447,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 5,
-              "freshness_days": 15.9,
+              "freshness_days": 16.2,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -2404,7 +2490,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 12,
-              "freshness_days": 96.4,
+              "freshness_days": 96.6,
               "github_stars": 13,
               "github_forks": 2,
               "fork": false,
@@ -2447,7 +2533,7 @@
             "metrics": {
               "declared_down_count": 13,
               "plugin_count": 35,
-              "freshness_days": 4.2,
+              "freshness_days": 4.4,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -2490,7 +2576,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 14,
-              "freshness_days": 49.3,
+              "freshness_days": 49.5,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -2533,7 +2619,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 14,
-              "freshness_days": 49.1,
+              "freshness_days": 49.4,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -2576,7 +2662,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 3,
-              "freshness_days": 57.2,
+              "freshness_days": 57.4,
               "github_stars": 5,
               "github_forks": 0,
               "fork": false,
@@ -2619,7 +2705,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 2,
-              "freshness_days": 37.9,
+              "freshness_days": 38.2,
               "github_stars": 2,
               "github_forks": 0,
               "fork": false,
@@ -2662,7 +2748,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 118,
-              "freshness_days": 0.1,
+              "freshness_days": 0.4,
               "github_stars": 0,
               "github_forks": 0,
               "fork": true,
@@ -2707,7 +2793,7 @@
             "metrics": {
               "declared_down_count": 1,
               "plugin_count": 41,
-              "freshness_days": 74.4,
+              "freshness_days": 74.7,
               "github_stars": 0,
               "github_forks": 0,
               "fork": true,
@@ -2750,7 +2836,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 4,
-              "freshness_days": 19.3,
+              "freshness_days": 19.5,
               "github_stars": 1,
               "github_forks": 0,
               "fork": false,
@@ -2793,7 +2879,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 13,
-              "freshness_days": 112.1,
+              "freshness_days": 112.3,
               "github_stars": 7,
               "github_forks": 0,
               "fork": false,
@@ -2836,7 +2922,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 1,
-              "freshness_days": 48.0,
+              "freshness_days": 48.3,
               "github_stars": 1,
               "github_forks": 0,
               "fork": false,
@@ -2879,7 +2965,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 8,
-              "freshness_days": 26.1,
+              "freshness_days": 26.4,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -2922,7 +3008,7 @@
             "metrics": {
               "declared_down_count": 1,
               "plugin_count": 46,
-              "freshness_days": 0.1,
+              "freshness_days": 0.4,
               "github_stars": 0,
               "github_forks": 0,
               "fork": true,
@@ -2967,7 +3053,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 4,
-              "freshness_days": 44.2,
+              "freshness_days": 44.5,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -3010,7 +3096,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 2,
-              "freshness_days": 77.3,
+              "freshness_days": 77.6,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -3053,7 +3139,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 1,
-              "freshness_days": 71.3,
+              "freshness_days": 71.5,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -3096,7 +3182,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 1,
-              "freshness_days": 32.1,
+              "freshness_days": 32.3,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -3139,7 +3225,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 1,
-              "freshness_days": 8.1,
+              "freshness_days": 8.4,
               "github_stars": 0,
               "github_forks": 0,
               "fork": true,
@@ -3182,7 +3268,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 28,
-              "freshness_days": 0.1,
+              "freshness_days": 0.4,
               "github_stars": 0,
               "github_forks": 0,
               "fork": true,
@@ -3227,7 +3313,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 36,
-              "freshness_days": 30.1,
+              "freshness_days": 30.4,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -3272,7 +3358,7 @@
             "metrics": {
               "declared_down_count": 4,
               "plugin_count": 9,
-              "freshness_days": 6.0,
+              "freshness_days": 6.2,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -3315,7 +3401,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 73,
-              "freshness_days": 61.4,
+              "freshness_days": 61.6,
               "github_stars": 1,
               "github_forks": 0,
               "fork": true,
@@ -3358,7 +3444,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 1,
-              "freshness_days": 96.6,
+              "freshness_days": 96.9,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -3401,7 +3487,7 @@
             "metrics": {
               "declared_down_count": 15,
               "plugin_count": 36,
-              "freshness_days": 38.7,
+              "freshness_days": 38.9,
               "github_stars": 1,
               "github_forks": 0,
               "fork": false,
@@ -3446,7 +3532,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 73,
-              "freshness_days": 61.4,
+              "freshness_days": 61.6,
               "github_stars": 0,
               "github_forks": 0,
               "fork": true,
@@ -3489,7 +3575,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 73,
-              "freshness_days": 61.4,
+              "freshness_days": 61.6,
               "github_stars": 0,
               "github_forks": 0,
               "fork": true,
@@ -3532,7 +3618,7 @@
             "metrics": {
               "declared_down_count": 2,
               "plugin_count": 52,
-              "freshness_days": 80.1,
+              "freshness_days": 80.3,
               "github_stars": 0,
               "github_forks": 0,
               "fork": true,
@@ -3575,7 +3661,7 @@
             "metrics": {
               "declared_down_count": 2,
               "plugin_count": 58,
-              "freshness_days": 47.5,
+              "freshness_days": 47.7,
               "github_stars": 0,
               "github_forks": 0,
               "fork": true,
@@ -3618,7 +3704,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 1,
-              "freshness_days": 100.0,
+              "freshness_days": 100.2,
               "github_stars": 1,
               "github_forks": 0,
               "fork": false,
@@ -3663,7 +3749,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 5,
-              "freshness_days": 13.0,
+              "freshness_days": 13.2,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -3706,7 +3792,7 @@
             "metrics": {
               "declared_down_count": 2,
               "plugin_count": 67,
-              "freshness_days": 123.2,
+              "freshness_days": 123.5,
               "github_stars": 0,
               "github_forks": 3,
               "fork": true,
@@ -3749,7 +3835,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 2,
-              "freshness_days": 82.5,
+              "freshness_days": 82.8,
               "github_stars": 0,
               "github_forks": 0,
               "fork": false,
@@ -3794,7 +3880,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 25,
-              "freshness_days": 49.0,
+              "freshness_days": 49.3,
               "github_stars": 0,
               "github_forks": 0,
               "fork": true,
@@ -3837,7 +3923,7 @@
             "metrics": {
               "declared_down_count": 2,
               "plugin_count": 67,
-              "freshness_days": 123.2,
+              "freshness_days": 123.5,
               "github_stars": 0,
               "github_forks": 0,
               "fork": true,
@@ -3880,7 +3966,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 2,
-              "freshness_days": 182.6,
+              "freshness_days": 182.8,
               "github_stars": 3,
               "github_forks": 0,
               "fork": false,
@@ -3925,7 +4011,7 @@
             "metrics": {
               "declared_down_count": 0,
               "plugin_count": 9,
-              "freshness_days": 50.2,
+              "freshness_days": 50.5,
               "github_stars": 0,
               "github_forks": 0,
               "fork": true,
@@ -3970,7 +4056,7 @@
             "metrics": {
               "declared_down_count": 1,
               "plugin_count": 1,
-              "freshness_days": 63.1,
+              "freshness_days": 63.3,
               "github_stars": 3,
               "github_forks": 0,
               "fork": false,
