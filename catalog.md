@@ -60,17 +60,16 @@ Otomatik doğrulanan ve aktif Türkçe CloudStream eklenti depoları:
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/sinancatak/pevek-eklentileri/builds/repo.json) — RepoScore 75.4/100 — 2 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/asicomando/pevek-eklentileri/builds/repo.json) — RepoScore 75.3/100 — 12 eklenti
 - [Emir Repository](cloudstreamrepo://raw.githubusercontent.com/kodlama155-ctrl/emir/main/repo.json) — RepoScore 75.2/100 — 1 eklenti — ana kaynak
-- [akbabayakup](cloudstreamrepo://raw.githubusercontent.com/akbabayakup1903/akbabayakup/builds/repo.json) — RepoScore 75.2/100 — 1 eklenti
 - [PersonalCloudStreamRepo](cloudstreamrepo://raw.githubusercontent.com/babayaro1/pcsrepo/builds/repo.json) — RepoScore 75.2/100 — 1 eklenti
 - [pharabius eklentileri](cloudstreamrepo://raw.githubusercontent.com/pharabius/pharabius/builds/repo.json) — RepoScore 75.2/100 — 1 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/Ercument-Demir/pevek-eklentileri/builds/repo.json) — RepoScore 75.2/100 — 1 eklenti
-- [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/akbabayakup1903/pevek-eklentileri/builds/repo.json) — RepoScore 75.2/100 — 1 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/akbltbrcn/pevek-eklentileri/builds/repo.json) — RepoScore 75.2/100 — 1 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/eren19055/pevek-eklentileri/builds/repo.json) — RepoScore 75.2/100 — 1 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/mestan2621/pevek-eklentileri/builds/repo.json) — RepoScore 75.2/100 — 1 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/sadoremi/pevek-eklentileri/builds/repo.json) — RepoScore 75.2/100 — 1 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/ugurserdarsevda-ui/pevek-eklentileri/builds/repo.json) — RepoScore 75.2/100 — 1 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/cemyasinb/pevek-eklentileri/builds/repo.json) — RepoScore 75.2/100 — 1 eklenti
+- [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/gazilatif0-cmyk/pevek-eklentileri/builds/repo.json) — RepoScore 75.2/100 — 1 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/memosan3523-web/pevek-eklentileri/builds/repo.json) — RepoScore 75.2/100 — 1 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/sehmusuner1907/pevek-eklentileri/builds/repo.json) — RepoScore 75.2/100 — 1 eklenti
 - [Talha TV + Cloudstream Repo](cloudstreamrepo://raw.githubusercontent.com/ozturktalha055-commits/talha-tv-repo/main/repo.json) — RepoScore 75.2/100 — 1 eklenti
