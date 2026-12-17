@@ -52,7 +52,7 @@ Bu tablo bot tarafından otomatik güncellenir. Kısa kod/adresler kaynak repola
 **Son tarama:** <code>2026-12-17T01:54:55Z</code>
 
 <!-- BRIDGE_START -->
-**Köprü:** son tarama 7 saat önce — son turda ok 196, partial 12, alive 0, dead 184, unknown 34 (426/426 eklenti)
+**Köprü:** son tarama 1 dakika önce — son turda ok 203, partial 15, alive 0, dead 212, unknown 0 (430/430 eklenti)
 <!-- BRIDGE_END -->
 
 | Repo | Durum | Eklenti | Kısa kod / adres | Uzun repo.json |
