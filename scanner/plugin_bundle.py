@@ -6,6 +6,7 @@ import concurrent.futures
 import re
 import threading
 from collections import Counter
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import plugin_validation, repository_discovery, scan_utils
@@ -59,6 +60,73 @@ def is_transient_provider_failure(reason) -> bool:
         return False
     parts = [part.strip() for part in str(reason).split(";") if part.strip()]
     return bool(parts) and all(_is_transient_reason_part(part) for part in parts)
+
+
+def is_geo_or_waf_blocked(reason) -> bool:
+    """Provider check failed with HTTP 403/451 on GitHub runner; Note 8 in TR should test it."""
+    if not reason:
+        return False
+    parts = [part.strip() for part in str(reason).split(";") if part.strip()]
+    return any(part.rsplit(":", 1)[-1].strip().lower() in ("http-403", "http-451") for part in parts)
+
+
+BRIDGE_DEAD_STREAK_THRESHOLD = 3
+BRIDGE_RESULTS_MAX_AGE_DAYS = 7
+
+
+def load_bridge_dead_variants(root: Path | None = None) -> dict[str, set[str]]:
+    """Return plugin keys mapped to file hashes/url+version proven dead (>=3 streak) by Note 8."""
+    root = scan_utils.ROOT if root is None else root
+    payload = scan_utils.load_json(root / "data" / "bridge-results.json", None)
+    rows = payload.get("plugins") if isinstance(payload, dict) else payload
+    if not isinstance(rows, list):
+        return {}
+    cutoff = datetime.now(timezone.utc) - timedelta(days=BRIDGE_RESULTS_MAX_AGE_DAYS)
+    dead: dict[str, set[str]] = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("status") or "").strip().lower() != "dead":
+            continue
+        try:
+            streak = int(row.get("dead_streak") or 0)
+        except (TypeError, ValueError):
+            streak = 0
+        if streak < BRIDGE_DEAD_STREAK_THRESHOLD:
+            continue
+        checked_at = parse_iso(row.get("checked_at"))
+        if checked_at < cutoff:
+            continue
+        key = candidate_key(row)
+        if not key:
+            continue
+        digest = normalize_sha256(row.get("fileHash"))
+        if digest:
+            dead.setdefault(key, set()).add(f"sha256:{digest}")
+        url = row.get("url")
+        version = row.get("version")
+        if isinstance(url, str) and url and version not in (None, ""):
+            dead.setdefault(key, set()).add(f"url:{url}|{version}")
+    return dead
+
+
+def is_bridge_dead_variant(
+    key: str,
+    plugin: dict,
+    actual_hash: str | None,
+    dead_variants: dict[str, set[str]],
+) -> bool:
+    markers = dead_variants.get(key)
+    if not markers:
+        return False
+    digest = normalize_sha256(actual_hash or plugin.get("fileHash"))
+    if digest and f"sha256:{digest}" in markers:
+        return True
+    url = plugin.get("url")
+    version = plugin.get("version")
+    if isinstance(url, str) and url and version not in (None, ""):
+        return f"url:{url}|{version}" in markers
+    return False
 
 
 def previous_published(root: Path | None = None) -> dict[str, dict]:
@@ -125,6 +193,7 @@ def build_cloudstream_bundle(
                 candidates.setdefault(key, []).append((plugin, repo_item))
 
     published = []
+    bridge_only_candidates = []
     health_rows = []
     file_cache: dict[str, dict] = {}
     cache_lock = threading.Lock()
@@ -134,7 +203,9 @@ def build_cloudstream_bundle(
     rejection_counts = Counter()
     fallback_count = 0
     recheck_count = 0
-    previous = previous_published(published_root if published_root is not None else output_root)
+    state_root = published_root if published_root is not None else output_root
+    previous = previous_published(state_root)
+    bridge_dead = load_bridge_dead_variants(state_root)
 
     # Pre-validate in parallel, one variant rank per round: round N checks the N-th best
     # variant only for plugins with no publishable variant yet. This downloads the same
@@ -166,7 +237,10 @@ def build_cloudstream_bundle(
                 reason = check.get("reason") or ""
                 if reason in ("request-error", "http-408", "http-425", "http-429") or reason.startswith("http-5"):
                     continue  # Selection below stops the scan on this result; do not fetch more.
-                if not (check.get("ok") and check.get("provider_check") == "reachable"):
+                dead_in_bridge = is_bridge_dead_variant(
+                    key, ranked_variants[key][depth][0], check.get("actual_hash"), bridge_dead
+                )
+                if not (check.get("ok") and check.get("provider_check") == "reachable" and not dead_in_bridge):
                     pending.append(key)
             depth += 1
 
@@ -178,7 +252,9 @@ def build_cloudstream_bundle(
         )
 
         selected = None
+        bridge_dead_fallback = None
         unverifiable = None
+        blocked_for_bridge = None
         recheck = None
         previous_row = previous.get(key)
         attempts = []
@@ -196,8 +272,13 @@ def build_cloudstream_bundle(
                 raise RuntimeError("Plugin download could not be verified; previous results retained.")
             publishable = bool(check.get("ok")) and check.get("provider_check") == "reachable"
             provider_reason = check.get("provider_reason")
+            dead_in_bridge = publishable and is_bridge_dead_variant(
+                key, plugin, check.get("actual_hash"), bridge_dead
+            )
             if check.get("ok") and not publishable:
                 reason = "provider-unverified"
+            elif dead_in_bridge:
+                reason = "bridge-dead"
             attempts.append({
                 "repository": source_repo.get("repository"),
                 "url": plugin.get("url"),
@@ -206,12 +287,19 @@ def build_cloudstream_bundle(
                 "provider_check": check.get("provider_check", "not-checked"),
                 "provider_reason": provider_reason,
             })
-            if publishable:
+            if publishable and not dead_in_bridge:
                 selected = (plugin, source_repo, check, variant_index)
                 break
+            if dead_in_bridge:
+                if bridge_dead_fallback is None:
+                    bridge_dead_fallback = (plugin, source_repo, check, variant_index)
+                continue
             if (unverifiable is None and check.get("ok")
                     and provider_reason in CHECKER_LIMIT_REASONS):
                 unverifiable = (plugin, source_repo, check, variant_index)
+            if (blocked_for_bridge is None and check.get("ok")
+                    and is_geo_or_waf_blocked(provider_reason)):
+                blocked_for_bridge = (plugin, source_repo, check, variant_index)
             if (recheck is None and check.get("ok")
                     and check.get("provider_check") == "unverified"
                     and is_transient_provider_failure(provider_reason)):
@@ -219,6 +307,9 @@ def build_cloudstream_bundle(
                 if kept is not None:
                     recheck = kept, provider_reason
             rejection_counts[reason or "unknown"] += 1
+
+        if not selected and bridge_dead_fallback:
+            selected = bridge_dead_fallback
 
         if not selected and unverifiable:
             # File checks passed; only the scanner could not find a site address to test.
@@ -240,6 +331,15 @@ def build_cloudstream_bundle(
                     "attempts": attempts,
                 })
                 continue
+            if blocked_for_bridge is not None:
+                b_plugin, _, b_check, _ = blocked_for_bridge
+                b_clean = dict(b_plugin)
+                if b_check.get("actual_hash"):
+                    b_clean["fileHash"] = b_check["actual_hash"]
+                if b_check.get("size"):
+                    b_clean["fileSize"] = b_check["size"]
+                b_clean["bridge_only"] = True
+                bridge_only_candidates.append(b_clean)
             health_rows.append({
                 "internal_name": key,
                 "status": "rejected",
@@ -283,6 +383,13 @@ def build_cloudstream_bundle(
         str(x.get("name") or x.get("internalName") or "").lower(),
         str(x.get("internalName") or "").lower(),
     ))
+    bridge_candidates = sorted(
+        published + bridge_only_candidates,
+        key=lambda x: (
+            str(x.get("name") or x.get("internalName") or "").lower(),
+            str(x.get("internalName") or "").lower(),
+        ),
+    )
     health_rows.sort(key=lambda x: (
         x.get("status") != "healthy",
         str(x.get("name") or x.get("internal_name") or "").lower(),
@@ -343,8 +450,9 @@ def build_cloudstream_bundle(
     target_root = scan_utils.ROOT if output_root is None else output_root
     target_data = scan_utils.DATA if output_root is None else output_root / "data"
     save_json(target_root / PRIVATE_PLUGINS, published)
-    # Köprü süzmesinden önceki hâli: ana liste bridge_health.py tarafından süzülür, bu dosya süzülmez.
-    save_json(target_root / BRIDGE_CANDIDATES, published)
+    # Köprü süzmesinden önceki hâli: ana liste bridge_health.py tarafından süzülür; GitHub'da 403/451 alan
+    # sağlam .cs3 adayları da Türkiye'deki telefonun denemesi için yalnızca bu listeye eklenir.
+    save_json(target_root / BRIDGE_CANDIDATES, bridge_candidates)
     save_json(target_data / "live-plugins.json", select_live_plugins(published))
     save_json(target_root / PRIVATE_MANIFEST, repo_manifest)
     save_json(target_root / "plugins.json", [])

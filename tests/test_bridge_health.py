@@ -458,6 +458,42 @@ class BridgeHealthTests(unittest.TestCase):
         self.assertEqual(len(plugins), 1)
         self.assertEqual(plugins[0]["bridge"]["dead_streak"], 1)
 
+    def test_bridge_only_candidate_is_published_only_when_verified_working(self):
+        normal = {"internalName": "Normal", "name": "Normal", "version": 1, "url": "https://example.org/n.cs3"}
+        blocked = {
+            "internalName": "Engelli", "name": "Engelli", "version": 1,
+            "url": "https://example.org/e.cs3", "tvTypes": ["Live"], "bridge_only": True,
+        }
+        self.write(self.module.CANDIDATES_PATH, [dict(normal), dict(blocked)])
+        self.write(self.module.PLUGINS_PATH, [dict(normal)])
+
+        # Test edilmeden yayinlanan listeye girmez.
+        self.assertEqual(self.module.main(), 0)
+        saved = json.loads(self.module.PLUGINS_PATH.read_text(encoding="utf-8"))
+        self.assertEqual([p["internalName"] for p in saved], ["Normal"])
+
+        # Telefonda olu cikarsa yine yayinlanan listeye girmez.
+        self.write(self.module.HEALTH_PATH, {
+            "generated_at": self.stamp(),
+            "plugins": [{**normal, "status": "ok"}, {**blocked, "status": "dead"}],
+        })
+        self.assertEqual(self.module.main(), 0)
+        saved = json.loads(self.module.PLUGINS_PATH.read_text(encoding="utf-8"))
+        self.assertEqual([p["internalName"] for p in saved], ["Normal"])
+
+        # Telefonda ok dogrulaninca bridge_only isareti temizlenip ana ve canli listeye girer.
+        later = (datetime.now(timezone.utc) + timedelta(minutes=1)).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        self.write(self.module.HEALTH_PATH, {
+            "generated_at": later,
+            "plugins": [{**normal, "status": "ok"}, {**blocked, "status": "ok", "links": 2}],
+        })
+        self.assertEqual(self.module.main(), 0)
+        saved = json.loads(self.module.PLUGINS_PATH.read_text(encoding="utf-8"))
+        self.assertEqual([p["internalName"] for p in saved], ["Normal", "Engelli"])
+        self.assertNotIn("bridge_only", saved[1])
+        live = json.loads(self.module.LIVE_PLUGINS_PATH.read_text(encoding="utf-8"))
+        self.assertEqual([p["internalName"] for p in live], ["Engelli"])
+
 
 if __name__ == "__main__":
     unittest.main()

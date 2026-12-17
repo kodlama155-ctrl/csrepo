@@ -257,15 +257,21 @@ def report_problem(health, plugins) -> str | None:
 
 
 def apply_results(results, plugins):
-    """Kayıtlı sonuçları listeye işler; 3 kez üst üste ölüyü çıkarır."""
+    """Kayıtlı sonuçları listeye işler; 3 kez üst üste ölüyü çıkarır.
+
+    `bridge_only` işaretli adaylar (ör. GitHub'da 403/451 alan siteler) yalnızca
+    telefon köprüsü `ok` veya `partial` doğruladıysa yayınlanan listeye girer.
+    """
     matched = 0
     removed = []
     remaining = []
     for plugin in plugins:
         key = plugin_key(plugin)
         record = results.get(key)
+        bridge_only = bool(plugin.get("bridge_only"))
         if record is None or not record_matches_plugin(record, plugin):
-            remaining.append(plugin)
+            if not bridge_only:
+                remaining.append(plugin)
             continue
 
         matched += 1
@@ -276,6 +282,8 @@ def apply_results(results, plugins):
             "checked_at": record.get("checked_at"),
             "dead_streak": int(record.get("dead_streak") or 0),
         }
+        if bridge_only and bridge["status"] not in ("ok", "partial"):
+            continue
         if bridge["status"] == "dead" and bridge["dead_streak"] >= REMOVE_AFTER_DEAD_STREAK:
             removed.append({
                 "internal_name": key,
@@ -284,8 +292,9 @@ def apply_results(results, plugins):
                 "checked_at": bridge["checked_at"],
             })
             continue
-        plugin["bridge"] = bridge
-        remaining.append(plugin)
+        entry = {k: v for k, v in plugin.items() if k != "bridge_only"} if bridge_only else plugin
+        entry["bridge"] = bridge
+        remaining.append(entry)
     return matched, removed, remaining
 
 
