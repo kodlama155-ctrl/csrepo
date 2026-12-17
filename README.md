@@ -49,10 +49,10 @@ tam eklenti listesini ayrıştırmadan yalnızca bu listeyi okuyabilir.
 
 Bu tablo bot tarafından otomatik güncellenir. Kısa kod/adresler kaynak repoların README dosyalarından tespit edilir.
 
-**Son tarama:** <code>2026-12-17T11:03:32Z</code>
+**Son tarama:** <code>2026-12-17T11:48:22Z</code>
 
 <!-- BRIDGE_START -->
-**Köprü:** son tarama 1 dakika önce — son turda ok 223, partial 16, alive 0, dead 177, unknown 14 (430/430 eklenti)
+**Köprü:** son tarama 8 dakika önce — son turda ok 223, partial 16, alive 0, dead 177, unknown 14 (430/430 eklenti)
 <!-- BRIDGE_END -->
 
 | Repo | Durum | Eklenti | Kısa kod / adres | Uzun repo.json |
