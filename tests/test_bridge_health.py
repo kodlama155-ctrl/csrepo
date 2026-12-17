@@ -160,6 +160,13 @@ class BridgeHealthTests(unittest.TestCase):
 
     def test_skips_stale_health(self):
         self.write(self.module.PLUGINS_PATH, [{"internalName": "Alfa"}])
+        fresh_stamp = self.stamp()
+        self.write(self.module.SUMMARY_PATH, {
+            "generated_at": fresh_stamp, "total": 5, "done": 5, "ok": 4, "dead": 1,
+            "plugins": [{"internalName": "EskiSaglam", "status": "ok"}],
+        })
+        readme = self.root / "README.md"
+        readme.write_text("# x\n\n<!-- BRIDGE_START -->\neski\n<!-- BRIDGE_END -->\n", encoding="utf-8")
         self.write(self.module.HEALTH_PATH, {
             "generated_at": self.stamp(days_ago=self.module.MAX_AGE_DAYS + 1),
             "total": 1, "done": 1, "ok": 1, "empty": 0, "dead": 0,
@@ -170,6 +177,13 @@ class BridgeHealthTests(unittest.TestCase):
 
         plugins = json.loads(self.module.PLUGINS_PATH.read_text(encoding="utf-8"))
         self.assertNotIn("bridge", plugins[0])
+        summary = json.loads(self.module.SUMMARY_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(summary["generated_at"], fresh_stamp)
+        self.assertEqual(summary["ok"], 4)
+        self.assertEqual(summary["plugins"], [{"internalName": "EskiSaglam", "status": "ok"}])
+        text = readme.read_text(encoding="utf-8")
+        self.assertIn("5/5 eklenti", text)
+        self.assertNotIn("1/1 eklenti", text)
 
     def test_skips_when_health_missing(self):
         self.write(self.module.PLUGINS_PATH, [{"internalName": "Alfa"}])

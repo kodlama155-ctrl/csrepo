@@ -340,6 +340,7 @@ def main(argv=None) -> int:
     if not isinstance(health, dict):
         health = {}
     rejected = None
+    accepted = False
     if not (health.get("plugins") or []):
         print("bridge health: veri yok, kayitli sonuclar kullanildi")
     elif not is_fresh(health.get("generated_at")):
@@ -350,7 +351,7 @@ def main(argv=None) -> int:
             print(f"bridge health: {rejected}; rapor islenmedi, kayitli sonuclar kullanildi")
         else:
             results = update_results(results, health, plugins)
-    accepted = bool(health.get("plugins")) and rejected is None
+            accepted = True
 
     matched, removed, remaining = apply_results(results, plugins)
 
@@ -363,13 +364,12 @@ def main(argv=None) -> int:
         "plugins": health.get("plugins") or [],
     })
     if not accepted:
-        # Telefon sessizken veya eksik rapor geldiğinde son kabul edilen rapor bilgisi korunur.
+        # Telefon sessizken, rapor eskiyken veya eksikken son kabul edilen rapor bilgisi korunur.
         previous = load_json(SUMMARY_PATH, {})
         if isinstance(previous, dict):
             for field in SUMMARY_FIELDS:
                 summary[field] = previous.get(field)
-            if rejected:
-                summary["plugins"] = previous.get("plugins") or []
+            summary["plugins"] = previous.get("plugins") or []
     if rejected:
         summary["rejected_report"] = {
             "generated_at": health.get("generated_at"),
@@ -391,8 +391,8 @@ def main(argv=None) -> int:
             f"bridge health: {matched} eslesti, {len(removed)} cikarildi "
             f"(ok={summary['ok']}, partial={summary['partial']}, dead={summary['dead']})"
         )
-        # Eksik rapor README'ye yansımasın: son kabul edilen özet gösterilir.
-        sync_readme_bridge(summary if rejected else None)
+        # Eksik veya eski rapor README'ye yansımasın: son kabul edilen özet gösterilir.
+        sync_readme_bridge(None if accepted else summary)
     return 0
 
 
