@@ -72,6 +72,27 @@ class RateLimitTests(unittest.TestCase):
         self.assertEqual((status, sleeps, len(adapter.requests)), (403, [2, 5], 3))
         self.assertNotIn("rate limit", log)
 
+    def test_transient_connection_error_is_retried(self):
+        class FlakyAdapter(RecordingAdapter):
+            def __init__(self):
+                super().__init__()
+                self.calls = 0
+
+            def send(self, request, **kwargs):
+                self.calls += 1
+                if self.calls == 1:
+                    raise requests.ConnectionError("RemoteDisconnected")
+                self.respond(SEARCH_URL, {"items": [{"repository": {"full_name": "a/b"}}]}, 200, {})
+                return super().send(request, **kwargs)
+
+        adapter = FlakyAdapter()
+        use_recording_session(self, adapter, DUMMY_TOKEN)
+        sleeps = []
+        with patch.object(time, "sleep", side_effect=sleeps.append):
+            result = repository_discovery.api_get("/search/code", {"q": "x"})
+        self.assertEqual(result["items"][0]["repository"]["full_name"], "a/b")
+        self.assertEqual((adapter.calls, sleeps), (2, [1]))
+
 
 if __name__ == "__main__":
     unittest.main()
