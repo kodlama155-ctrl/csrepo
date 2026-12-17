@@ -32,6 +32,32 @@ def plugin_variant_rank(plugin: dict, repo_item: dict, seed_repos: set[str]):
 CHECKER_LIMIT_REASONS = frozenset({"dynamic-domain-missing", "no-urls"})
 
 
+_TR_ASCII = str.maketrans("ıİğĞüÜşŞöÖçÇ", "iigguussoocc")
+
+# Shared hosting/CDN domains where multiple unrelated plugins may point to the same host.
+SHARED_PROVIDER_HOSTS = (
+    "github.io",
+    "githubusercontent.com",
+    "jwplayer.com",
+    "cloudflareaccess.com",
+    "archive.org",
+    "jsdelivr.net",
+    "googleapis.com",
+    "google.com",
+    "youtube.com",
+    "youtu.be",
+    "t.me",
+    "discord.com",
+    "bit.ly",
+    "tinyurl.com",
+    "firebaseapp.com",
+    "workers.dev",
+    "pages.dev",
+    "vercel.app",
+    "netlify.app",
+)
+
+
 def candidate_key(plugin: dict) -> str:
     raw = (
         str(plugin.get("internalName") or "").strip()
@@ -40,9 +66,31 @@ def candidate_key(plugin: dict) -> str:
     )
     if not raw:
         return ""
-    norm = raw.lower()
-    m = re.match(r"^0\s+([a-zA-Z].*)", norm)
-    return m.group(1).strip() if m else norm
+    norm = raw.translate(_TR_ASCII).lower()
+    m = re.match(r"^0\s+([a-z].*)", norm)
+    if m:
+        norm = m.group(1).strip()
+    norm = re.sub(r"[\s\-_]+", "", norm)
+    if len(norm) > len("provider") + 2 and norm.endswith("provider"):
+        norm = norm[: -len("provider")]
+    return norm
+
+
+def exclusive_provider_host(provider_reason) -> str:
+    """Return normalized site host if exclusive (not a shared CDN/hosting domain)."""
+    if not isinstance(provider_reason, str) or ":" not in provider_reason:
+        return ""
+    host = provider_reason.split(":", 1)[0].strip().lower().removeprefix("www.")
+    if not host or "." not in host:
+        return ""
+    if any(host == shared or host.endswith("." + shared) for shared in SHARED_PROVIDER_HOSTS):
+        return ""
+    return host
+
+
+def names_overlap(first_key: str, second_key: str) -> bool:
+    short, long_ = (first_key, second_key) if len(first_key) <= len(second_key) else (second_key, first_key)
+    return len(short) >= 4 and short in long_
 
 
 def _is_transient_reason_part(part: str) -> bool:
@@ -193,6 +241,7 @@ def build_cloudstream_bundle(
                 candidates.setdefault(key, []).append((plugin, repo_item))
 
     published = []
+    published_meta = []
     bridge_only_candidates = []
     health_rows = []
     file_cache: dict[str, dict] = {}
@@ -361,6 +410,14 @@ def build_cloudstream_bundle(
             clean["fileSize"] = check["size"]
 
         published.append(clean)
+        dead_selected = is_bridge_dead_variant(key, plugin, check.get("actual_hash"), bridge_dead)
+        published_meta.append({
+            "key": key,
+            "clean": clean,
+            "host": exclusive_provider_host(check.get("provider_reason")),
+            "rank": (not dead_selected, plugin_variant_rank(plugin, source_repo, seed_repos)),
+            "health_index": len(health_rows),
+        })
         health_rows.append({
             "internal_name": key,
             "name": plugin.get("name"),
@@ -375,6 +432,32 @@ def build_cloudstream_bundle(
             "fallback_used": variant_index > 0,
             "attempts": attempts if variant_index > 0 else None,
         })
+
+    # Layer 2 deduplication: merge same-site plugins only when they share an exclusive host
+    # AND one normalized name contains the other (e.g. Puhu/PuhuTV, DiziKorea/Dizikorea3).
+    # Non-bridge-dead variants outrank bridge-dead ones so backups automatically take over.
+    by_host: dict[str, list[dict]] = {}
+    for meta in published_meta:
+        if meta["host"]:
+            by_host.setdefault(meta["host"], []).append(meta)
+    dropped_keys: dict[str, str] = {}
+    for host_items in by_host.values():
+        if len(host_items) < 2:
+            continue
+        ordered_items = sorted(host_items, key=lambda item: item["rank"], reverse=True)
+        kept_on_host: list[dict] = []
+        for item in ordered_items:
+            winner = next((k for k in kept_on_host if names_overlap(item["key"], k["key"])), None)
+            if winner is not None:
+                dropped_keys[item["key"]] = winner["key"]
+                row = health_rows[item["health_index"]]
+                row["status"] = "rejected"
+                row["reason"] = f"duplicate-of:{winner['key']}"
+            else:
+                kept_on_host.append(item)
+    if dropped_keys:
+        dropped_ids = {id(meta["clean"]) for meta in published_meta if meta["key"] in dropped_keys}
+        published = [item for item in published if id(item) not in dropped_ids]
 
     if not published:
         raise RuntimeError("No verified plugins; previous results retained.")

@@ -35,12 +35,14 @@ SEARCH_QUERIES = [
     "cloudstream eklenti in:name,description",
     "Kekik cloudstream in:name,description",
     "cloudstream repo Türkçe in:name,description",
+    ("cloudstream Türkçe OR Turkish OR eklenti in:name,description", "updated"),
 ]
 
 # Global code search is intentionally broad. Valid non-Turkish repositories found
 # here are kept in data/global.json instead of polluting the Turkish feed.
 CODE_QUERIES = [
     'filename:repo.json "pluginLists" "Türkçe"',
+    'filename:repo.json "pluginLists" "Turkish"',
 ]
 # Below 24 h so the daily search does not drift past delayed 6-hourly scans.
 CODE_SEARCH_INTERVAL = timedelta(hours=20)
@@ -285,9 +287,13 @@ def discover_candidates(probe_memory: dict | None = None,
         if isinstance(full_name, str):
             add(full_name, "registry")
 
-    for query in SEARCH_QUERIES:
+    for entry in SEARCH_QUERIES:
+        query, sort_by = entry if isinstance(entry, tuple) else (entry, None)
+        params = {"q": query, "per_page": 100, "page": 1}
+        if sort_by:
+            params["sort"] = sort_by
         try:
-            result = api_get("/search/repositories", {"q": query, "per_page": 100, "page": 1})
+            result = api_get("/search/repositories", params)
             for item in result.get("items", []):
                 if repo_is_stale(item.get("pushed_at")):
                     continue

@@ -55,7 +55,18 @@ class CodeSearchIntervalTests(unittest.TestCase):
              patch.object(time, "sleep"):
             found = repository_discovery.discover_candidates()
         self.assertIn("example/found", found)
-        api.assert_called_once()
+        self.assertEqual(api.call_count, len(repository_discovery.CODE_QUERIES))
+
+    def test_sorted_search_query_passes_sort_parameter(self):
+        with patch.object(repository_discovery, "load_json", side_effect=lambda path, default: default), \
+             patch.object(repository_discovery, "SEARCH_QUERIES", [("cloudstream Türkçe", "updated")]), \
+             patch.object(repository_discovery, "CODE_QUERIES", []), \
+             patch.object(repository_discovery, "api_get", return_value={"items": []}) as api:
+            repository_discovery.discover_candidates()
+        api.assert_called_once_with(
+            "/search/repositories",
+            {"q": "cloudstream Türkçe", "per_page": 100, "page": 1, "sort": "updated"},
+        )
 
 
 if __name__ == "__main__":
