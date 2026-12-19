@@ -21,7 +21,7 @@ Otomatik doğrulanan ve aktif Türkçe CloudStream eklenti depoları:
 - [MegaWio](cloudstreamrepo://raw.githubusercontent.com/Wiojelt/WioLand/builds/repo.json) — RepoScore 82.9/100 — 1 eklenti — ana kaynak
 - [CloudStream TR](cloudstreamrepo://raw.githubusercontent.com/Emre-Kahveci/CloudStreamHub/builds/repo.json) — RepoScore 82.8/100 — 25 eklenti — ana kaynak
 - [VADİ](cloudstreamrepo://raw.githubusercontent.com/SamulVanunu/VAD-2.0/builds/repo.json) — RepoScore 82.7/100 — 90 eklenti
-- [re-cox TR (CloudStream & NuvioTV)](cloudstreamrepo://raw.githubusercontent.com/re-cox/cloudstream-dizi-repo/main/repo.json) — RepoScore 82.1/100 — 18 eklenti
+- [re-cox TR (CloudStream & NuvioTV)](cloudstreamrepo://raw.githubusercontent.com/re-cox/cloudstream-dizi-repo/main/repo.json) — RepoScore 82.5/100 — 18 eklenti
 - [YamanHarami Türkçe Eklentiler](cloudstreamrepo://raw.githubusercontent.com/YamanHarami/cs-eklentiler/builds/repo.json) — RepoScore 81.6/100 — 18 eklenti
 - [WioDrama](cloudstreamrepo://raw.githubusercontent.com/Wiojelt/WioDrama/builds/repo.json) — RepoScore 79.9/100 — 20 eklenti — ana kaynak
 - [Cloudstream-Lykia | Türkçe Eklentiler](cloudstreamrepo://raw.githubusercontent.com/JustSadY/Cloudstream-Lykia/master/repo.json) — RepoScore 79.9/100 — 66 eklenti
@@ -46,6 +46,7 @@ Otomatik doğrulanan ve aktif Türkçe CloudStream eklenti depoları:
 - [guray](cloudstreamrepo://raw.githubusercontent.com/gugulimonta/guray/builds/repo.json) — RepoScore 76.4/100 — 7 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/gugulimonta/pevek-eklentileri/builds/repo.json) — RepoScore 76.2/100 — 6 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/vornamenachnametagmonatjahr-ux/pevek-eklentileri/builds/repo.json) — RepoScore 76.2/100 — 6 eklenti
+- [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/Seyfo60/pevek-eklentileri/builds/repo.json) — RepoScore 76.0/100 — 5 eklenti
 - [HR Cloudstream Repo Full](cloudstreamrepo://raw.githubusercontent.com/hrtestingx/hrcsrepofull/master/repo.json) — RepoScore 75.9/100 — 97 eklenti
 - [Manitux Cloudstream Plugins](cloudstreamrepo://raw.githubusercontent.com/manitux-app/cs-plugins/main/repo.json) — RepoScore 75.8/100 — 9 eklenti — ana kaynak
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/masterlvnt-glitch/pevek-eklentileri/builds/repo.json) — RepoScore 75.8/100 — 4 eklenti
