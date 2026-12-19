@@ -365,6 +365,8 @@ def discover_candidates(probe_memory: dict | None = None,
                     full_name = item.get("full_name")
                     if not isinstance(full_name, str) or full_name == self_repository:
                         continue
+                    if full_name.lower().endswith("-releases"):
+                        continue
                     if repo_is_stale(item.get("pushed_at")):
                         continue
 

@@ -151,7 +151,7 @@ def build_main_readme(repos: list[dict], bundle: dict, generated_at: str, *, out
     try:
         current = readme_path.read_text(encoding="utf-8")
     except FileNotFoundError:
-        current = "# csrepo\nCloudStream repo discovery and validation bot\n\n## Kısa Repo Adresleri\n\n- https://py.md/emirtv\n- !emirtv\n"
+        current = "# csrepo\nCloudStream repo discovery and validation bot\n"
 
     if README_AUTO_START in current and README_AUTO_END in current:
         before = current.split(README_AUTO_START, 1)[0].rstrip()
@@ -179,9 +179,9 @@ def build_repo_catalog(app_ready: list[dict], published_plugin_count: int, seed_
     generated_at = now_iso()
 
     bundle = {
-        "id": "emir-cloudstream-all",
+        "id": "cloudstream-tr-all",
         "type": "bundle",
-        "name": "EmirTV — Hepsi Bir Arada",
+        "name": "CloudStream TR — Hepsi Bir Arada",
         "description": "Aktif Türkçe CloudStream eklentilerinin otomatik doğrulanan ve tekilleştirilen birleşik deposu.",
         "repo_url": bundle_url,
         "install_url": cloudstream_install_url(bundle_url),
@@ -229,7 +229,7 @@ def build_repo_catalog(app_ready: list[dict], published_plugin_count: int, seed_
     ))
 
     catalog = {
-        "name": "EmirTV — Depoları Seç",
+        "name": "CloudStream TR — Depoları Seç",
         "description": "Hepsi Bir Arada deposunu veya istediğiniz Türkçe CloudStream depolarını tek tek seçebilirsiniz.",
         "generated_at": generated_at,
         "sections": [

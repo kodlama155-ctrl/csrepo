@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Köprü (telefon) taramasının sonuçlarını eklenti listesine işler.
 
-`data/health.json` dosyası EmirTV Köprü uygulaması tarafından yazılır:
+`data/health.json` dosyası köprü test uygulaması tarafından yazılır:
 her eklenti gerçekten çalıştırılır, arama/detay/link zinciri denenir.
 
 Bu betik dosyası eşleşen eklentilere `bridge` alanı ekler.

@@ -486,9 +486,8 @@ def build_cloudstream_bundle(
     BRIDGE_CANDIDATES = "data/bridge-candidates.json"
 
     repo_manifest = {
-        "name": "EmirTV",
+        "name": "CloudStream TR",
         "description": "Otomatik doğrulanan ve tekilleştirilen Türkçe CloudStream eklenti deposu.",
-        "iconUrl": "https://raw.githubusercontent.com/kodlama155-ctrl/csrepo/main/assets/emirtv-icon.png",
         "manifestVersion": 1,
         # The list was scanned now; clients can tell a fresh list from a stale one.
         "generated_at": now_iso(),
