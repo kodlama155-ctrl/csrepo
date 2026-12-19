@@ -15,7 +15,7 @@ Otomatik doğrulanan ve aktif Türkçe CloudStream eklenti depoları:
 - [BLaCKSNaKe Türkçe](cloudstreamrepo://raw.githubusercontent.com/BLaCKSNaKe-ops/blacksnake-cloudstream/main/repo.json) — RepoScore 86.5/100 — 327 eklenti
 - [NeO | Türkçe Eklentiler](cloudstreamrepo://raw.githubusercontent.com/neoser1984/neowatch/main/repo.json) — RepoScore 86.5/100 — 37 eklenti
 - [Turkish Providers Repository | @KekikAkademi @Kayracs3](cloudstreamrepo://raw.githubusercontent.com/Kayracs3/Kayra/master/repo.json) — RepoScore 85.9/100 — 43 eklenti
-- [CloudStream Süper Repo](cloudstreamrepo://raw.githubusercontent.com/MrKonce/ozel-cs-repom/main/repo.json) — RepoScore 85.0/100 — 111 eklenti
+- [CloudStream Süper Repo](cloudstreamrepo://raw.githubusercontent.com/MrKonce/ozel-cs-repom/main/repo.json) — RepoScore 85.0/100 — 110 eklenti
 - [Kartaloglu-cs](cloudstreamrepo://raw.githubusercontent.com/Bymesut1/Kartaloglu-cs/main/repo.json) — RepoScore 85.0/100 — 52 eklenti
 - [BTVault](cloudstreamrepo://raw.githubusercontent.com/baristomruk-max/BTVault/main/repo.json) — RepoScore 83.6/100 — 31 eklenti — ana kaynak
 - [MegaWio](cloudstreamrepo://raw.githubusercontent.com/Wiojelt/WioLand/builds/repo.json) — RepoScore 82.9/100 — 1 eklenti — ana kaynak
