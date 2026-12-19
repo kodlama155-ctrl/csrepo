@@ -49,7 +49,7 @@ tam eklenti listesini ayrıştırmadan yalnızca bu listeyi okuyabilir.
 
 Bu tablo bot tarafından otomatik güncellenir. Kısa kod/adresler kaynak repoların README dosyalarından tespit edilir.
 
-**Son tarama:** <code>2026-12-19T17:18:02Z</code>
+**Son tarama:** <code>2026-12-19T17:35:52Z</code>
 
 <!-- BRIDGE_START -->
 **Köprü:** son tarama 4 saat önce — son turda ok 206, partial 15, alive 0, dead 169, unknown 32 (422/422 eklenti)
