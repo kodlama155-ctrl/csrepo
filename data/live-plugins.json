@@ -164,6 +164,7 @@
   },
   {
     "iconUrl": "https://bigbullapp.github.io/assets/logo.png",
+    "fileHash": "sha256-b0c692bba81ecf459147d131b85a550e886c50271d5ede6e68dcf48414568e41",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/F0Rextasy/bigbullapp-cs",
     "fileSize": 323829,
@@ -177,10 +178,9 @@
     ],
     "version": 37,
     "internalName": "CanliTV",
-    "description": "🟢 [TR Doğrudan Açık: https://canli.edessatv.com] Türkiye canlı TV kanalları.",
-    "url": "https://raw.githubusercontent.com/MrKonce/ozel-cs-repom/main/builds/CanliTV.cs3?v=37_b0c692bb",
+    "description": "Türkiye canlı TV kanalları.",
+    "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/builds/CanliTV.cs3",
     "name": "CanliTV",
-    "fileHash": "sha256-b0c692bba81ecf459147d131b85a550e886c50271d5ede6e68dcf48414568e41",
     "bridge": {
       "status": "ok",
       "links": 1,
@@ -574,48 +574,49 @@
     }
   },
   {
-    "url": "https://raw.githubusercontent.com/feroxx/Kekik-cloudstream/builds/RecTV.cs3",
-    "status": 1,
-    "version": 118,
     "name": "RecTV",
     "internalName": "RecTV",
+    "version": 113,
+    "url": "https://raw.githubusercontent.com/crysisdaye/cloudstream-turkce-repo/builds/plugins/RecTV.cs3",
+    "description": "RecTv APK, Türkiye'deki en popüler Çevrimiçi Medya Akış platformlarından biridir. Filmlerin, Canlı Sporların, Web Dizilerinin ve çok daha fazlasının keyfini ücretsiz çıkarın.",
     "authors": [
+      "Eagle",
       "keyiflerolsun",
       "yusiqo",
       "inatchii",
-      "JustRelaxable"
+      "JustRelaxable",
+      "patr0n"
     ],
-    "description": "RecTv APK, Türkiye’deki en popüler Çevrimiçi Medya Akış platformlarından biridir. Filmlerin, Canlı Sporların, Web Dizilerinin ve çok daha fazlasının keyfini ücretsiz çıkarın.",
-    "fileSize": 31177,
-    "repositoryUrl": "https://github.com/feroxx/Kekik-cloudstream",
-    "language": "tr",
     "tvTypes": [
-      "Movie",
       "Live",
+      "Movie",
       "TvSeries"
     ],
+    "language": "tr",
     "iconUrl": "https://rectv.org.tr/wp-content/uploads/2024/11/rectv-modified.webp",
+    "fileSize": 40221,
+    "fileHash": "sha256-e04263fe93a131c4502fab15615735d6826580f99062f61dc2b062c0ce8976ab",
+    "status": 1,
     "apiVersion": 1,
-    "fileHash": "sha256-a2214ae0f06c69a2bea97febf98a058e75fd5437161a8716d9f3f69496dea751",
-    "bridge": {
-      "status": "dead",
-      "links": 0,
-      "ms": 9917,
-      "checked_at": "2026-12-19T12:28:25Z",
-      "dead_streak": 2
-    }
+    "requiresVpn": false,
+    "repositoryUrl": "https://github.com/crysisdaye/cloudstream-turkce-repo",
+    "sourceRepos": [
+      "CS-Kraptor",
+      "Feroxx",
+      "Makoto2"
+    ]
   },
   {
-    "url": "https://raw.githubusercontent.com/dr-octagon/Cloudstream-BronzeCloud/builds/rectv-bc_v10.cs3",
+    "url": "https://raw.githubusercontent.com/dr-octagon/Cloudstream-BronzeCloud/builds/rectv-bc_v11.cs3",
     "status": 1,
-    "version": 10,
+    "version": 11,
     "name": "rectv-bc",
     "internalName": "rectv-bc",
     "authors": [
       "Dr.Octagon"
     ],
-    "description": "RecTV BronzeCloud Edition v160 - Canlı TV, Spor, Dizi ve Film",
-    "fileSize": 55243,
+    "description": "RecTV BronzeCloud Edition v175 - Canlı TV, Spor, Dizi ve Film",
+    "fileSize": 61791,
     "repositoryUrl": "https://github.com/dr-octagon/Cloudstream-BronzeCloud",
     "language": "tr",
     "tvTypes": [
@@ -625,14 +626,7 @@
     ],
     "iconUrl": "https://rectv.org.tr/wp-content/uploads/2024/11/rectv-modified.webp",
     "apiVersion": 1,
-    "fileHash": "sha256-21203854e9c71309aa7cef705ba7d3dafb6eda77b612a34baa21fe2ecfd2d526",
-    "bridge": {
-      "status": "ok",
-      "links": 2,
-      "ms": 7760,
-      "checked_at": "2026-12-19T23:12:44Z",
-      "dead_streak": 0
-    }
+    "fileHash": "sha256-a618a309406fc3793fb7aab1ff1946f02e3d6ee368f0ac023c7b28c3edf614b0"
   },
   {
     "url": "https://raw.githubusercontent.com/Wiojelt/TurkSpor/builds/SeyirTURK.cs3?v=d67d136d887a",
