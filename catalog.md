@@ -12,10 +12,10 @@ Otomatik doğrulanan ve aktif Türkçe CloudStream eklenti depoları:
 - [Turkish Providers Repository | @feroxxcs3](cloudstreamrepo://raw.githubusercontent.com/feroxx/Kekik-cloudstream/builds/repo.json) — RepoScore 89.1/100 — 37 eklenti — ana kaynak, fork
 - [WioSpor](cloudstreamrepo://raw.githubusercontent.com/Wiojelt/WioSpor/builds/repo.json) — RepoScore 88.8/100 — 29 eklenti — ana kaynak
 - [Kraptor'un CloudStream Reposu | @kraptor123](cloudstreamrepo://raw.githubusercontent.com/aytzey/cs-kraptor/master/repo.json) — RepoScore 87.5/100 — 48 eklenti
-- [BLaCKSNaKe Türkçe](cloudstreamrepo://raw.githubusercontent.com/BLaCKSNaKe-ops/blacksnake-cloudstream/main/repo.json) — RepoScore 86.5/100 — 326 eklenti
+- [BLaCKSNaKe Türkçe](cloudstreamrepo://raw.githubusercontent.com/BLaCKSNaKe-ops/blacksnake-cloudstream/main/repo.json) — RepoScore 86.5/100 — 329 eklenti
 - [NeO | Türkçe Eklentiler](cloudstreamrepo://raw.githubusercontent.com/neoser1984/neowatch/main/repo.json) — RepoScore 86.5/100 — 37 eklenti
 - [Turkish Providers Repository | @KekikAkademi @Kayracs3](cloudstreamrepo://raw.githubusercontent.com/Kayracs3/Kayra/master/repo.json) — RepoScore 85.9/100 — 43 eklenti
-- [CloudStream Süper Repo](cloudstreamrepo://raw.githubusercontent.com/MrKonce/ozel-cs-repom/main/repo.json) — RepoScore 85.0/100 — 111 eklenti
+- [CloudStream Süper Repo](cloudstreamrepo://raw.githubusercontent.com/MrKonce/ozel-cs-repom/main/repo.json) — RepoScore 85.0/100 — 112 eklenti
 - [Kartaloglu-cs](cloudstreamrepo://raw.githubusercontent.com/Bymesut1/Kartaloglu-cs/main/repo.json) — RepoScore 85.0/100 — 52 eklenti
 - [BTVault](cloudstreamrepo://raw.githubusercontent.com/baristomruk-max/BTVault/main/repo.json) — RepoScore 84.1/100 — 31 eklenti — ana kaynak
 - [MegaWio](cloudstreamrepo://raw.githubusercontent.com/Wiojelt/WioLand/builds/repo.json) — RepoScore 82.9/100 — 1 eklenti — ana kaynak
@@ -37,12 +37,12 @@ Otomatik doğrulanan ve aktif Türkçe CloudStream eklenti depoları:
 - [SALOORepo](cloudstreamrepo://raw.githubusercontent.com/Saloo1575/SalooRepo/builds/repo.json) — RepoScore 77.5/100 — 7 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/sevgisizufuk/pevek-eklentileri/builds/repo.json) — RepoScore 77.3/100 — 4 eklenti
 - [ButcheFlix](cloudstreamrepo://raw.githubusercontent.com/vornamenachnametagmonatjahr-ux/ButcheFlix/builds/repo.json) — RepoScore 77.2/100 — 13 eklenti
+- [guray](cloudstreamrepo://raw.githubusercontent.com/gugulimonta/guray/builds/repo.json) — RepoScore 77.2/100 — 11 eklenti
 - [CloudStream Türkçe Repo (DPI & DoH Korumalı - Tüm Depolar)](cloudstreamrepo://raw.githubusercontent.com/crysisdaye/cloudstream-turkce-repo/builds/repo.json) — RepoScore 77.1/100 — 228 eklenti
 - [WioAsya](cloudstreamrepo://raw.githubusercontent.com/Wiojelt/WioAsya/builds/repo.json) — RepoScore 76.9/100 — 7 eklenti — ana kaynak
 - [DiziFilm](cloudstreamrepo://raw.githubusercontent.com/arcilingir/Dizi_Film/builds/repo.json) — RepoScore 76.7/100 — 52 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/SamulVanunu/pevek-eklentileri/builds/repo.json) — RepoScore 76.7/100 — 1 eklenti
 - [WioKids](cloudstreamrepo://raw.githubusercontent.com/Wiojelt/WioKids/builds/repo.json) — RepoScore 76.6/100 — 11 eklenti — ana kaynak
-- [guray](cloudstreamrepo://raw.githubusercontent.com/gugulimonta/guray/builds/repo.json) — RepoScore 76.4/100 — 7 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/gugulimonta/pevek-eklentileri/builds/repo.json) — RepoScore 76.2/100 — 6 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/vornamenachnametagmonatjahr-ux/pevek-eklentileri/builds/repo.json) — RepoScore 76.2/100 — 6 eklenti
 - [HR Cloudstream Repo v1](cloudstreamrepo://raw.githubusercontent.com/hrtestingx/hrcsrepo/master/repo.json) — RepoScore 76.0/100 — 8 eklenti
