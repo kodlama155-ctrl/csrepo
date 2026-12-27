@@ -20,6 +20,7 @@ Otomatik doğrulanan ve aktif Türkçe CloudStream eklenti depoları:
 - [CloudStream TR](cloudstreamrepo://raw.githubusercontent.com/Emre-Kahveci/CloudStreamHub/builds/repo.json) — RepoScore 83.0/100 — 25 eklenti — ana kaynak
 - [Turkish Providers Repository | @KekikAkademi @Kayracs3](cloudstreamrepo://raw.githubusercontent.com/Kayracs3/Kayra/master/repo.json) — RepoScore 82.9/100 — 43 eklenti
 - [re-cox TR (CloudStream & NuvioTV)](cloudstreamrepo://raw.githubusercontent.com/re-cox/cloudstream-dizi-repo/main/repo.json) — RepoScore 82.8/100 — 18 eklenti
+- [Seyir TR](cloudstreamrepo://raw.githubusercontent.com/dizifilmcloud/seyir-tr/main/repo.json) — RepoScore 81.7/100 — 73 eklenti
 - [PobloStream](cloudstreamrepo://raw.githubusercontent.com/PobloMert/PobloStream/builds/repo.json) — RepoScore 80.6/100 — 27 eklenti
 - [Cloudstream-Lykia | Türkçe Eklentiler](cloudstreamrepo://raw.githubusercontent.com/JustSadY/Cloudstream-Lykia/master/repo.json) — RepoScore 79.9/100 — 66 eklenti
 - [VADİ](cloudstreamrepo://raw.githubusercontent.com/SamulVanunu/VAD-2.0/builds/repo.json) — RepoScore 79.7/100 — 90 eklenti
@@ -48,6 +49,7 @@ Otomatik doğrulanan ve aktif Türkçe CloudStream eklenti depoları:
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/yavuzcan441/pevek-eklentileri/builds/repo.json) — RepoScore 75.4/100 — 2 eklenti
 - [Emir Repository](cloudstreamrepo://raw.githubusercontent.com/kodlama155-ctrl/emir/main/repo.json) — RepoScore 75.2/100 — 1 eklenti — ana kaynak
 - [PersonalCloudStreamRepo](cloudstreamrepo://raw.githubusercontent.com/babayaro1/pcsrepo/builds/repo.json) — RepoScore 75.2/100 — 1 eklenti
+- [Rekor Oyun](cloudstreamrepo://raw.githubusercontent.com/Bymesut1/RekorOyun/builds/repo.json) — RepoScore 75.2/100 — 1 eklenti
 - [WioDrama](cloudstreamrepo://raw.githubusercontent.com/Wiojelt/WioDrama/builds/repo.json) — RepoScore 74.9/100 — 20 eklenti — ana kaynak
 - [arcilingir](cloudstreamrepo://raw.githubusercontent.com/arcilingir/Dizi_Film_2/master/repo.json) — RepoScore 74.5/100 — 41 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/sevgisizufuk/pevek-eklentileri/builds/repo.json) — RepoScore 74.3/100 — 4 eklenti
