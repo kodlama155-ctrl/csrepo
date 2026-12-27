@@ -193,10 +193,10 @@
   },
   {
     "iconUrl": "https://bigbullapp.github.io/assets/logo.png",
-    "fileHash": "sha256-378df6ebe3648ec619e115023213462f4bce6fe957b64bbb247596d9d8daa495",
+    "fileHash": "sha256-ce2b5a0aa7139aca1c2ca8e24c9e2ad9f89ed63880722afe2457fbd4cea38759",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/F0Rextasy/bigbullapp-cs",
-    "fileSize": 365036,
+    "fileSize": 382380,
     "status": 1,
     "language": "tr",
     "authors": [
@@ -205,18 +205,11 @@
     "tvTypes": [
       "Live"
     ],
-    "version": 42,
+    "version": 43,
     "internalName": "CanliTV",
     "description": "Türkiye canlı TV kanalları.",
     "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/builds/CanliTV.cs3",
-    "name": "CanliTV",
-    "bridge": {
-      "status": "ok",
-      "links": 1,
-      "ms": 8148,
-      "checked_at": "2026-12-25T23:10:17Z",
-      "dead_streak": 0
-    }
+    "name": "CanliTV"
   },
   {
     "url": "https://raw.githubusercontent.com/lepotane/MRC-builds/a0dd9211b3cd5dabac877e30f957e927402233be/MRC-Live.cs3",
@@ -243,34 +236,6 @@
       "ms": 32690,
       "checked_at": "2026-12-25T16:43:57Z",
       "dead_streak": 0
-    }
-  },
-  {
-    "url": "https://raw.githubusercontent.com/lepotane/MRC-builds/a0dd9211b3cd5dabac877e30f957e927402233be/TLC.cs3",
-    "status": 1,
-    "version": 3,
-    "apiVersion": 1,
-    "name": "Canlı TV · TLC",
-    "internalName": "TLC",
-    "authors": [
-      "MRC"
-    ],
-    "description": "TLC · MRC v3 · Son örnek açılmadı",
-    "repositoryUrl": "https://github.com/lepotane/MRC-builds",
-    "tvTypes": [
-      "TvSeries",
-      "Live"
-    ],
-    "language": "tr",
-    "iconUrl": "https://www.google.com/s2/favicons?domain=www.tlctv.com.tr&sz=%size%",
-    "fileSize": 14440,
-    "fileHash": "sha256-ba22fe351be0a4d475c9268b36e506c602023ef5db973c1d2dcca9442c6c99c0",
-    "bridge": {
-      "status": "dead",
-      "links": 0,
-      "ms": 17934,
-      "checked_at": "2026-12-25T23:19:34Z",
-      "dead_streak": 1
     }
   },
   {
@@ -635,6 +600,38 @@
     }
   },
   {
+    "url": "https://raw.githubusercontent.com/feroxx/Kekik-cloudstream/builds/RecTV.cs3",
+    "status": 1,
+    "version": 118,
+    "name": "RecTV",
+    "internalName": "RecTV",
+    "authors": [
+      "keyiflerolsun",
+      "yusiqo",
+      "inatchii",
+      "JustRelaxable"
+    ],
+    "description": "RecTv APK, Türkiye’deki en popüler Çevrimiçi Medya Akış platformlarından biridir. Filmlerin, Canlı Sporların, Web Dizilerinin ve çok daha fazlasının keyfini ücretsiz çıkarın.",
+    "fileSize": 31177,
+    "repositoryUrl": "https://github.com/feroxx/Kekik-cloudstream",
+    "language": "tr",
+    "tvTypes": [
+      "Movie",
+      "Live",
+      "TvSeries"
+    ],
+    "iconUrl": "https://rectv.org.tr/wp-content/uploads/2024/11/rectv-modified.webp",
+    "apiVersion": 1,
+    "fileHash": "sha256-a2214ae0f06c69a2bea97febf98a058e75fd5437161a8716d9f3f69496dea751",
+    "bridge": {
+      "status": "dead",
+      "links": 0,
+      "ms": 7586,
+      "checked_at": "2026-12-25T16:50:28Z",
+      "dead_streak": 1
+    }
+  },
+  {
     "url": "https://raw.githubusercontent.com/dr-octagon/Cloudstream-BronzeCloud/builds/rectv-bc_v11.cs3",
     "status": 1,
     "version": 11,
@@ -695,7 +692,7 @@
     "authors": [
       "ulgenzade"
     ],
-    "description": "CanliSporProvider · UlgenCS3 v12 · Son örnek açılmadı",
+    "description": "CanliSporProvider · UlgenCS3 v12 · Görüntü doğrulandı",
     "repositoryUrl": "https://gitlab.com/ulgenzade/ulgencs3",
     "tvTypes": [
       "Live"
@@ -704,38 +701,6 @@
     "iconUrl": "https://gitlab.com/ulgenzade/ulgencs3/-/raw/master/assets/ulgen.ico",
     "fileSize": 64672,
     "fileHash": "sha256-f71d2575659f8b60cd4ecc14ce2cad435142b02757344d0f46855ba235a926e6"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/feroxx/Kekik-cloudstream/6179e143967d48885b38ec158f8d58381b48b900/RecTV.cs3",
-    "status": 1,
-    "version": 118,
-    "apiVersion": 1,
-    "name": "Spor · RecTV",
-    "internalName": "RecTV",
-    "authors": [
-      "keyiflerolsun",
-      "yusiqo",
-      "inatchii",
-      "JustRelaxable"
-    ],
-    "description": "RecTV · Kekik v118 · Görüntü doğrulandı",
-    "repositoryUrl": "https://github.com/feroxx/Kekik-cloudstream",
-    "tvTypes": [
-      "Movie",
-      "Live",
-      "TvSeries"
-    ],
-    "language": "tr",
-    "iconUrl": null,
-    "fileSize": 31177,
-    "fileHash": "sha256-a2214ae0f06c69a2bea97febf98a058e75fd5437161a8716d9f3f69496dea751",
-    "bridge": {
-      "status": "dead",
-      "links": 0,
-      "ms": 7586,
-      "checked_at": "2026-12-25T16:50:28Z",
-      "dead_streak": 1
-    }
   },
   {
     "url": "https://raw.githubusercontent.com/baristomruk-max/BTVault/a449173bf36ebeb6bc8f755e19bc472ee733a00e/vavooSpor.cs3",
@@ -747,7 +712,7 @@
     "authors": [
       "BTcozum"
     ],
-    "description": "vavooSpor · BTVault v3 · Önceki kayıt korunuyor",
+    "description": "vavooSpor · BTVault v3 · Görüntü doğrulandı",
     "repositoryUrl": "https://github.com/baristomruk-max/BTVault",
     "tvTypes": [
       "Live"
@@ -873,6 +838,34 @@
     }
   },
   {
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.tlctv.com.tr&sz=%size%",
+    "fileHash": "sha256-ba22fe351be0a4d475c9268b36e506c602023ef5db973c1d2dcca9442c6c99c0",
+    "apiVersion": 1,
+    "repositoryUrl": "https://github.com/lepotane/MRC-builds",
+    "fileSize": 14440,
+    "status": 1,
+    "language": "tr",
+    "authors": [
+      "MRC"
+    ],
+    "tvTypes": [
+      "TvSeries",
+      "Live"
+    ],
+    "version": 3,
+    "internalName": "TLC",
+    "description": "TLC - Diziler, yaşam ve eğlence programları ve canlı yayın.",
+    "url": "https://raw.githubusercontent.com/lepotane/MRC-builds/builds/TLC.cs3",
+    "name": "TLC",
+    "bridge": {
+      "status": "dead",
+      "links": 0,
+      "ms": 17934,
+      "checked_at": "2026-12-25T23:19:34Z",
+      "dead_streak": 1
+    }
+  },
+  {
     "iconUrl": "https://www.trtbelgesel.com.tr/favicon.ico",
     "fileHash": "sha256-1cbfff083075a941b670001f91e44f2c5c43aee4290c4f5794620805d4e7bdfe",
     "apiVersion": 1,
@@ -985,6 +978,33 @@
       "checked_at": "2026-12-25T17:00:57Z",
       "dead_streak": 0
     }
+  },
+  {
+    "url": "https://raw.githubusercontent.com/ctnkyaumt/cstest/builds/TurkishW.cs3",
+    "status": 1,
+    "version": 103,
+    "name": "TurkishW",
+    "internalName": "TurkishW",
+    "authors": [
+      "kraptor",
+      "keyiflerolsun",
+      "byayzen",
+      "kerimmkirac",
+      "nikyokki"
+    ],
+    "description": "Tek arama sonucu (TurkishW); bir içeriğe girince tüm kaynaklardan linkleri toplar. Film, Dizi, Anime + Canlı TV.",
+    "fileSize": 543090,
+    "repositoryUrl": "https://github.com/ctnkyaumt/cstest",
+    "language": "tr",
+    "tvTypes": [
+      "Movie",
+      "TvSeries",
+      "Anime",
+      "Live"
+    ],
+    "iconUrl": "https://www.google.com/s2/favicons?sz=64&domain=themoviedb.org",
+    "apiVersion": 1,
+    "fileHash": "sha256-475db0c9810a67b0e83ccafaed0373e9fc7b5e1b6be34b6f7a86f414523ac01b"
   },
   {
     "fileHash": "sha256-75efe917d508687f65e6ba3cbbe34b3ac246d7c3c80edc8bbace005dcdc2e662",
