@@ -12,7 +12,7 @@ Otomatik doğrulanan ve aktif Türkçe CloudStream eklenti depoları:
 - [MRC - CloudStream Türkçe Eklenti Deposu](cloudstreamrepo://raw.githubusercontent.com/lepotane/MRC-builds/builds/repo.json) — RepoScore 87.7/100 — 73 eklenti — ana kaynak
 - [Kraptor'un CloudStream Reposu | @kraptor123](cloudstreamrepo://raw.githubusercontent.com/aytzey/cs-kraptor/master/repo.json) — RepoScore 87.5/100 — 48 eklenti
 - [WioSpor](cloudstreamrepo://raw.githubusercontent.com/Wiojelt/WioSpor/builds/repo.json) — RepoScore 87.2/100 — 22 eklenti — ana kaynak
-- [BLaCKSNaKe Türkçe](cloudstreamrepo://raw.githubusercontent.com/BLaCKSNaKe-ops/blacksnake-cloudstream/main/repo.json) — RepoScore 86.5/100 — 365 eklenti
+- [BLaCKSNaKe Türkçe](cloudstreamrepo://raw.githubusercontent.com/BLaCKSNaKe-ops/blacksnake-cloudstream/main/repo.json) — RepoScore 86.5/100 — 263 eklenti
 - [NeO | Türkçe Eklentiler](cloudstreamrepo://raw.githubusercontent.com/neoser1984/neowatch/main/repo.json) — RepoScore 86.5/100 — 37 eklenti
 - [Kartaloglu-cs](cloudstreamrepo://raw.githubusercontent.com/Bymesut1/Kartaloglu-cs/main/repo.json) — RepoScore 85.0/100 — 54 eklenti
 - [BTVault](cloudstreamrepo://raw.githubusercontent.com/baristomruk-max/BTVault/main/repo.json) — RepoScore 84.6/100 — 31 eklenti — ana kaynak
