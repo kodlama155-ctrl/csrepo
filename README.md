@@ -49,10 +49,10 @@ tam eklenti listesini ayrıştırmadan yalnızca bu listeyi okuyabilir.
 
 Bu tablo bot tarafından otomatik güncellenir. Kısa kod/adresler kaynak repoların README dosyalarından tespit edilir.
 
-**Son tarama:** <code>2026-12-30T17:15:25Z</code>
+**Son tarama:** <code>2026-12-30T23:54:47Z</code>
 
 <!-- BRIDGE_START -->
-**Köprü:** son tarama 17 saat önce — son turda ok 240, partial 19, alive 0, dead 175, unknown 2 (436/436 eklenti)
+**Köprü:** son tarama 1 gün önce — son turda ok 240, partial 19, alive 0, dead 175, unknown 2 (436/436 eklenti) — **UYARI: telefon sessiz**
 <!-- BRIDGE_END -->
 
 | Repo | Durum | Eklenti | Kısa kod / adres | Uzun repo.json |
@@ -60,7 +60,7 @@ Bu tablo bot tarafından otomatik güncellenir. Kısa kod/adresler kaynak repola
 | [TurkSinema](https://github.com/Wiojelt/TurkSinema) | active | 118 | <code>!turksinema</code> | <code>https://raw.githubusercontent.com/Wiojelt/TurkSinema/builds/repo.json</code> |
 | [WioSinema](https://github.com/Wiojelt/WioSinema) | active | 43 | <code>!wiosinema</code> | <code>https://raw.githubusercontent.com/Wiojelt/WioSinema/builds/repo.json</code> |
 | [Turkish Providers Repository \| @feroxxcs3](https://github.com/feroxx/Kekik-cloudstream) | active | 37 | — | <code>https://raw.githubusercontent.com/feroxx/Kekik-cloudstream/builds/repo.json</code> |
-| [MRC - CloudStream Türkçe Eklenti Deposu](https://github.com/lepotane/MRC-builds) | active | 73 | <code>https://tinyurl.com/mrc-cs</code><br><code>!mrc-cs</code> | <code>https://raw.githubusercontent.com/lepotane/MRC-builds/builds/repo.json</code> |
+| [MRC - CloudStream Türkçe Eklenti Deposu](https://github.com/lepotane/MRC-builds) | active | 74 | <code>https://tinyurl.com/mrc-cs</code><br><code>!mrc-cs</code> | <code>https://raw.githubusercontent.com/lepotane/MRC-builds/builds/repo.json</code> |
 | [TurkSpor](https://github.com/Wiojelt/TurkSpor) | active | 47 | <code>!turkspor</code> | <code>https://raw.githubusercontent.com/Wiojelt/TurkSpor/builds/repo.json</code> |
 | [CloudStream TR](https://github.com/Emre-Kahveci/CloudStreamHub) | active | 11 | — | <code>https://raw.githubusercontent.com/Emre-Kahveci/CloudStreamHub/builds/repo.json</code> |
 | [Manitux Cloudstream Plugins](https://github.com/manitux-app/cs-plugins) | active | 9 | <code>!manitux-cs</code> | <code>https://raw.githubusercontent.com/manitux-app/cs-plugins/main/repo.json</code> |
