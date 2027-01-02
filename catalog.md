@@ -24,14 +24,14 @@ Otomatik doğrulanan ve aktif Türkçe CloudStream eklenti depoları:
 - [Turkish Providers Repository | @KekikAkademi @Kayracs3](cloudstreamrepo://raw.githubusercontent.com/Kayracs3/Kayra/master/repo.json) — RepoScore 82.9/100 — 43 eklenti
 - [re-cox TR (CloudStream & NuvioTV)](cloudstreamrepo://raw.githubusercontent.com/re-cox/cloudstream-dizi-repo/main/repo.json) — RepoScore 82.8/100 — 18 eklenti
 - [StreamTest](cloudstreamrepo://raw.githubusercontent.com/Jung1330/StreamTest/main/repo.json) — RepoScore 81.7/100 — 27 eklenti
+- [Seyir TR](cloudstreamrepo://raw.githubusercontent.com/dizifilmcloud/seyir-tr/main/repo.json) — RepoScore 80.6/100 — 28 eklenti
 - [PobloStream](cloudstreamrepo://raw.githubusercontent.com/PobloMert/PobloStream/builds/repo.json) — RepoScore 80.1/100 — 25 eklenti
 - [WioAsya](cloudstreamrepo://raw.githubusercontent.com/Wiojelt/WioAsya/builds/repo.json) — RepoScore 79.9/100 — 7 eklenti — ana kaynak
 - [Cloudstream-Lykia | Türkçe Eklentiler](cloudstreamrepo://raw.githubusercontent.com/JustSadY/Cloudstream-Lykia/master/repo.json) — RepoScore 79.9/100 — 66 eklenti
 - [WioKids](cloudstreamrepo://raw.githubusercontent.com/Wiojelt/WioKids/builds/repo.json) — RepoScore 79.6/100 — 11 eklenti — ana kaynak
-- [Seyir TR](cloudstreamrepo://raw.githubusercontent.com/dizifilmcloud/seyir-tr/main/repo.json) — RepoScore 79.6/100 — 23 eklenti
 - [blackhope01](cloudstreamrepo://raw.githubusercontent.com/blackhope01/cloudstream-plugins/main/repo.json) — RepoScore 79.3/100 — 13 eklenti
+- [YamanHarami Türkçe Eklentiler](cloudstreamrepo://raw.githubusercontent.com/YamanHarami/cs-eklentiler/builds/repo.json) — RepoScore 79.1/100 — 18 eklenti
 - [HR Cloudstream Repo v1](cloudstreamrepo://raw.githubusercontent.com/hrtestingx/hrcsrepo/master/repo.json) — RepoScore 79.0/100 — 8 eklenti
-- [YamanHarami Türkçe Eklentiler](cloudstreamrepo://raw.githubusercontent.com/YamanHarami/cs-eklentiler/builds/repo.json) — RepoScore 78.6/100 — 18 eklenti
 - [WioAnime](cloudstreamrepo://raw.githubusercontent.com/Wiojelt/WioAnime/builds/repo.json) — RepoScore 78.4/100 — 10 eklenti — ana kaynak
 - [SeyirV2](cloudstreamrepo://raw.githubusercontent.com/dizifilmcloud/SeyirV2/builds/repo.json) — RepoScore 78.4/100 — 17 eklenti
 - [Safarxe CloudStream](cloudstreamrepo://raw.githubusercontent.com/safarxe/CloudStream/builds/repo.json) — RepoScore 78.2/100 — 52 eklenti
@@ -41,7 +41,6 @@ Otomatik doğrulanan ve aktif Türkçe CloudStream eklenti depoları:
 - [WioCinema](cloudstreamrepo://raw.githubusercontent.com/Wiojelt/WioCinema/builds/repo.json) — RepoScore 77.0/100 — 14 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/ertugruldemiral9-lgtm/pevek-eklentileri/builds/repo.json) — RepoScore 76.2/100 — 22 eklenti
 - [aln_depo2](cloudstreamrepo://raw.githubusercontent.com/mehmetalin1970-bit/aln_depo2/builds/repo.json) — RepoScore 76.0/100 — 31 eklenti — fork
-- [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/Seyfo60/pevek-eklentileri/builds/repo.json) — RepoScore 76.0/100 — 5 eklenti
 - [Manitux Cloudstream Plugins](cloudstreamrepo://raw.githubusercontent.com/manitux-app/cs-plugins/main/repo.json) — RepoScore 75.8/100 — 9 eklenti — ana kaynak
 - [Deneme](cloudstreamrepo://raw.githubusercontent.com/mehmetalin1970-bit/deneme/main/repo.json) — RepoScore 75.6/100 — 3 eklenti
 - [pharabius eklentileri](cloudstreamrepo://raw.githubusercontent.com/pharabius/pharabius/builds/repo.json) — RepoScore 75.6/100 — 3 eklenti
@@ -61,6 +60,7 @@ Otomatik doğrulanan ve aktif Türkçe CloudStream eklenti depoları:
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/gugulimonta/pevek-eklentileri/builds/repo.json) — RepoScore 73.2/100 — 6 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/vornamenachnametagmonatjahr-ux/pevek-eklentileri/builds/repo.json) — RepoScore 73.2/100 — 6 eklenti
 - [BronzeCloud](cloudstreamrepo://raw.githubusercontent.com/dr-octagon/BronzeCloud/builds/repo.json) — RepoScore 73.0/100 — 64 eklenti
+- [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/Seyfo60/pevek-eklentileri/builds/repo.json) — RepoScore 73.0/100 — 5 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/masterlvnt-glitch/pevek-eklentileri/builds/repo.json) — RepoScore 72.8/100 — 4 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/heyder9647-create/pevek-eklentileri/builds/repo.json) — RepoScore 72.8/100 — 4 eklenti
 - [Pêvek Eklentilerim](cloudstreamrepo://raw.githubusercontent.com/pharabius/pevek-eklentileri/builds/repo.json) — RepoScore 72.8/100 — 4 eklenti
